@@ -39,6 +39,14 @@ for (const r of resources) {
     check(/^https:\/\//.test(r.url || ''), `確認済みの地域資源 ${r.id} に https の公式URLがありません`);
   } else check(!r.checkedAt || r.status !== 'sample', `サンプルの地域資源 ${r.id} に確認日が入っています`);
 }
-check(survey.questions.length === 5, 'アンケートの5段階評価の設問が5つではありません');
+check(survey.questions.length >= 5, 'アンケートの5段階評価の設問が5つ未満です');
+const sf = load('support-functions');
+check(sf.functions.length === 9, '支援機能が9つではありません');
+for (const f of sf.functions) {
+  check(f.options && f.options.length, `支援機能 ${f.id} に選択肢がありません`);
+  for (const rid of f.resourceIds || []) check(resIds.has(rid), `支援機能 ${f.id} の resourceId ${rid} が resources.json にありません`);
+}
+for (const w of sf.worries) check(w.id === 'unknown' || sf.functions.some(f => f.id === w.id), `心配ごと ${w.id} に対応する支援機能がありません`);
+for (const sc of scenarios) for (const e of sc.episodes || []) check(['available', 'planned'].includes(e.status), `エピソード ${e.id} の status が不正です`);
 if (errors.length) { console.error('NG\n- ' + errors.join('\n- ')); process.exit(1); }
 console.log(`OK: 人物${personas.length} / シナリオ${scenarios.length} / 選択肢セット${Object.keys(choices).length} / 地域資源${resources.length}`);

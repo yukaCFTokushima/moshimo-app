@@ -117,5 +117,39 @@
     "terms": "同サイトの利用規約に従う",
     "checkedAt": "2026-12-13",
     "status": "verified"
+  },
+  {
+    "id": "r-houterasu",
+    "municipalityCode": null,
+    "prefecture": null,
+    "municipality": null,
+    "category": "相談窓口",
+    "name": "法テラス（日本司法支援センター）",
+    "description": "法律に関する困りごとについて、相談できる窓口や制度を案内する公的な法人。",
+    "address": "",
+    "phone": "",
+    "url": "https://www.houterasu.or.jp/",
+    "urlNote": "公式URL・案内内容は要確認",
+    "source": "日本司法支援センター",
+    "terms": "要確認",
+    "checkedAt": null,
+    "status": "sample"
+  },
+  {
+    "id": "r-kouken",
+    "municipalityCode": null,
+    "prefecture": null,
+    "municipality": null,
+    "category": "制度・サービスを調べる",
+    "name": "成年後見制度について（厚生労働省）",
+    "description": "成年後見制度のしくみや、相談できる窓口を紹介する厚生労働省のサイト。",
+    "address": "",
+    "phone": "",
+    "url": "https://guardianship.mhlw.go.jp/",
+    "urlNote": "公式URL・掲載内容は要確認",
+    "source": "厚生労働省",
+    "terms": "要確認",
+    "checkedAt": null,
+    "status": "sample"
   }
 ]

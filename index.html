@@ -42,8 +42,8 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #4
     </div>
     <sc-if value="{{ showProgress }}" hint-placeholder-val="{{ false }}">
       <div style="max-width:560px;margin:0 auto;padding:0 16px 10px;display:flex;align-items:center;gap:10px">
-        <div aria-hidden="true" style="flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:4px">
-          <sc-for list="{{ progress }}" as="p" hint-placeholder-count="6">
+        <div aria-hidden="true" style="flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px">
+          <sc-for list="{{ progress }}" as="p" hint-placeholder-count="5">
             <div style="height:6px;border-radius:3px;background:{{ p.bg }}"></div>
           </sc-for>
         </div>
@@ -143,6 +143,126 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #4
       </section>
     </sc-if>
 
+    <!-- EPISODES -->
+    <sc-if value="{{ is.episodes }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="02b お話を選ぶ" style="display:flex;flex-direction:column;gap:16px">
+        <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:27px;line-height:1.5">どの話を体験しますか？</h2>
+        <p style="margin:0;font-size:17px;line-height:1.8;color:#4A4741;text-wrap:pretty">美智子さんの人生から、気になるテーマだけを選べます。順番は自由です。途中でやめても大丈夫です。</p>
+        <sc-for list="{{ episodeList }}" as="e" hint-placeholder-count="5">
+          <div>
+            <sc-if value="{{ e.available }}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{ e.onPick }}" style="min-height:84px;width:100%;text-align:left;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;border:2px solid #DDD6C8;background:#FFFFFF;color:#2B2A27;cursor:pointer" style-hover="border-color:#1E5E5A;background:#F3F8F6">
+                <span aria-hidden="true" style="flex:none;width:46px;height:46px;border-radius:50%;background:#1E5E5A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700">{{ e.no }}</span>
+                <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;color:#5A574F">第{{ e.no }}話</span><span style="font-size:19px;font-weight:700;line-height:1.5">{{ e.title }}</span><span style="font-size:15px;color:#5A574F;line-height:1.5">{{ e.lead }}</span></span>
+                <sc-if value="{{ e.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="flex:none;font-size:13px;font-weight:700;color:#4E3F86;background:#ECE7F6;border-radius:999px;padding:4px 10px">体験済み</span></sc-if>
+              </button>
+            </sc-if>
+            <sc-if value="{{ e.planned }}" hint-placeholder-val="{{ false }}">
+              <div style="min-height:84px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;border:2px dashed #CFC6B4;background:#F3EFE6;color:#2B2A27">
+                <span aria-hidden="true" style="flex:none;width:46px;height:46px;border-radius:50%;background:#E2DACB;color:#2B2A27;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700">{{ e.no }}</span>
+                <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;color:#5A574F">第{{ e.no }}話</span><span style="font-size:18px;font-weight:700;line-height:1.5">{{ e.title }}</span><span style="font-size:15px;color:#5A574F;line-height:1.5">{{ e.lead }}</span></span>
+                <span style="flex:none;font-size:13px;font-weight:700;color:#5A574F;border:1.5px solid #8C877C;border-radius:999px;padding:3px 10px">準備中</span>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <sc-if value="{{ anyDone }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ toInsight }}" style="min-height:64px;border:none;border-radius:999px;background:#1E5E5A;color:#FFFFFF;font-size:20px;font-weight:700;cursor:pointer">体験をふりかえる ›</button>
+        </sc-if>
+      </section>
+    </sc-if>
+
+    <!-- EP1 ADMISSION -->
+    <sc-if value="{{ is.admit }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="第1話 突然の入院" style="display:flex;flex-direction:column;gap:18px">
+        <span style="align-self:flex-start;background:#F3D26B;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700">{{ adm.kicker }}</span>
+        <div style="background:#FFFFFF;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ adm.body }}" as="line" hint-placeholder-count="4"><p style="margin:0;font-size:20px;line-height:1.8">{{ line }}</p></sc-for>
+        </div>
+        <div style="background:#ECE7F6;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:15px;font-weight:700;color:#4E3F86">美智子さんの気持ち</span>
+          <p style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:21px;line-height:1.8">「{{ adm.feeling }}」</p>
+        </div>
+        <button onClick="{{ toWorries }}" style="min-height:64px;border:none;border-radius:999px;background:#1E5E5A;color:#FFFFFF;font-size:20px;font-weight:700;cursor:pointer">美智子さんの立場で考える ›</button>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ is.worries }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="第1話 心配なこと" style="display:flex;flex-direction:column;gap:18px">
+        <span style="align-self:flex-start;background:#F3D26B;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700">{{ adm.kicker }}</span>
+        <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:24px;line-height:1.6;text-wrap:pretty">{{ adm.question }}</h2>
+        <p style="margin:0;font-size:16px;color:#5A574F">いくつでも選べます。選ばずに進んでも大丈夫です。</p>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ worryList }}" as="o" hint-placeholder-count="7">
+            <button onClick="{{ o.onToggle }}" aria-pressed="{{ o.pressed }}" style="min-height:60px;width:100%;text-align:left;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:18px;border:2px solid {{ o.border }};background:{{ o.bg }};color:#2B2A27;font-size:18px;cursor:pointer">
+              <span aria-hidden="true" style="flex:none;width:28px;height:28px;border-radius:8px;border:2px solid #1E5E5A;background:{{ o.boxBg }};color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700">{{ o.mark }}</span>
+              <span style="line-height:1.5">{{ o.text }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <button onClick="{{ toSupport }}" style="min-height:64px;border:none;border-radius:999px;background:#1E5E5A;color:#FFFFFF;font-size:20px;font-weight:700;cursor:pointer">次へ ›</button>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ is.support }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="第1話 考えられる支え" style="display:flex;flex-direction:column;gap:16px">
+        <span style="align-self:flex-start;background:#F3D26B;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700">{{ adm.kicker }}</span>
+        <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:25px;line-height:1.5">心配なことと、考えられる支え</h2>
+        <sc-if value="{{ noFnPicked }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#FFFFFF;border-radius:20px;padding:20px"><p style="margin:0;font-size:18px;line-height:1.8">まだわからなくても大丈夫です。入院のときによくある困りごとを、次の画面でまとめて見ることができます。</p></div>
+        </sc-if>
+        <sc-for list="{{ selFns }}" as="f" hint-placeholder-count="2">
+          <div style="background:#FFFFFF;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="flex:none;width:38px;height:38px;border-radius:50%;background:#ECE7F6;color:#4E3F86;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700">{{ f.no }}</span><div style="display:flex;flex-direction:column"><span style="font-size:14px;color:#5A574F">{{ f.name }}</span><h3 style="margin:0;font-size:19px;line-height:1.5">{{ f.question }}</h3></div></div>
+          <span style="font-size:15px;font-weight:700;color:#1E5E5A">考えられる支え</span>
+          <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="2"><div style="background:#FAF6EE;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><span style="font-size:17px;font-weight:700">{{ o.label }}</span><span style="font-size:16px;line-height:1.7">{{ o.note }}</span></div></sc-for>
+          <span style="font-size:15px;font-weight:700;color:#1E5E5A">相談先の例</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ f.consult }}" as="t" hint-placeholder-count="2"><span style="border:2px solid #DDD6C8;border-radius:999px;padding:5px 12px;font-size:16px">{{ t }}</span></sc-for></div>
+          <sc-for list="{{ f.links }}" as="r" hint-placeholder-count="1"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><a href="{{ r.url }}" target="_blank" rel="noopener" style="font-size:16px;font-weight:700;min-height:44px;display:flex;align-items:center">{{ r.name }} ↗</a><span style="font-size:12px;font-weight:700;border:1.5px solid {{ r.badgeColor }};color:{{ r.badgeColor }};border-radius:6px;padding:1px 6px">{{ r.badge }}</span></div></sc-for>
+        </div>
+        </sc-for>
+        <p style="margin:0;font-size:14px;color:#5A574F;line-height:1.7">{{ fnCaution }}</p>
+        <div style="background:#E5EFD9;border-radius:24px;padding:22px"><p style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:20px;line-height:1.8;text-wrap:pretty">家族一人にすべてを頼まなくても、困りごとに応じて相談できる人や制度があります。</p></div>
+        <button onClick="{{ toRoles }}" style="min-height:64px;border:none;border-radius:999px;background:#1E5E5A;color:#FFFFFF;font-size:20px;font-weight:700;cursor:pointer">「身元保証人」の役割を分けてみる ›</button>
+        <button onClick="{{ back }}" style="min-height:56px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:18px;font-weight:700;cursor:pointer">選び直す</button>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ is.roles }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="第1話 身元保証人の9つの役割" style="display:flex;flex-direction:column;gap:16px">
+        <span style="align-self:flex-start;background:#F3D26B;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700">{{ adm.kicker }}</span>
+        <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:25px;line-height:1.5">「身元保証人」に頼まれていること</h2>
+        <p style="margin:0;font-size:17px;line-height:1.8;color:#4A4741;text-wrap:pretty">入院のときに求められることがある「身元保証人」。その中身を分けてみると、9つの困りごとになります。気になるものを押してみてください。</p>
+        <div style="background:#FFFFFF;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px">
+          <div style="align-self:center;background:#4E3F86;color:#FFFFFF;border-radius:999px;padding:6px 18px;font-size:16px;font-weight:700">身元保証人</div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+            <sc-for list="{{ roleTiles }}" as="t" hint-placeholder-count="9">
+              <button onClick="{{ t.onClick }}" aria-pressed="{{ t.pressed }}" style="min-height:92px;border-radius:16px;border:2px solid {{ t.border }};background:{{ t.bg }};color:{{ t.fg }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px;cursor:pointer">
+                <span style="font-size:17px;font-weight:700">{{ t.mark }}</span>
+                <span style="font-size:15px;font-weight:700;line-height:1.35;text-align:center">{{ t.title }}</span>
+                <sc-if value="{{ t.picked }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px">心配</span></sc-if>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <sc-if value="{{ hasRoleDetail }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#FFFFFF;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="flex:none;width:38px;height:38px;border-radius:50%;background:#ECE7F6;color:#4E3F86;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700">{{ roleDetail.no }}</span><div style="display:flex;flex-direction:column"><span style="font-size:14px;color:#5A574F">{{ roleDetail.name }}</span><h3 style="margin:0;font-size:19px;line-height:1.5">{{ roleDetail.question }}</h3></div></div>
+          <span style="font-size:15px;font-weight:700;color:#1E5E5A">考えられる支え</span>
+          <sc-for list="{{ roleDetail.options }}" as="o" hint-placeholder-count="2"><div style="background:#FAF6EE;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><span style="font-size:17px;font-weight:700">{{ o.label }}</span><span style="font-size:16px;line-height:1.7">{{ o.note }}</span></div></sc-for>
+          <span style="font-size:15px;font-weight:700;color:#1E5E5A">相談先の例</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ roleDetail.consult }}" as="t" hint-placeholder-count="2"><span style="border:2px solid #DDD6C8;border-radius:999px;padding:5px 12px;font-size:16px">{{ t }}</span></sc-for></div>
+          <sc-for list="{{ roleDetail.links }}" as="r" hint-placeholder-count="1"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><a href="{{ r.url }}" target="_blank" rel="noopener" style="font-size:16px;font-weight:700;min-height:44px;display:flex;align-items:center">{{ r.name }} ↗</a><span style="font-size:12px;font-weight:700;border:1.5px solid {{ r.badgeColor }};color:{{ r.badgeColor }};border-radius:6px;padding:1px 6px">{{ r.badge }}</span></div></sc-for>
+        </div>
+        </sc-if>
+        <div style="background:#E5EFD9;border-radius:24px;padding:22px"><p style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:19px;line-height:1.8;text-wrap:pretty">9つの困りごとは、それぞれ相談できる先が違うことがあります。家族一人にすべてを頼まなくても、困りごとに応じて相談できる人や制度があります。</p></div>
+        <p style="margin:0;font-size:16px;line-height:1.8">どうするかを、今決めなくても大丈夫です。考えが変わったら、いつでも変えられます。</p>
+        <p style="margin:0;font-size:14px;color:#5A574F;line-height:1.7">{{ fnCaution }}</p>
+        <button onClick="{{ toInsight }}" style="min-height:64px;border:none;border-radius:999px;background:#1E5E5A;color:#FFFFFF;font-size:20px;font-weight:700;cursor:pointer">体験をふりかえる ›</button>
+        <button onClick="{{ toEpisodes }}" style="min-height:56px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:18px;font-weight:700;cursor:pointer">ほかの話も体験する</button>
+      </section>
+    </sc-if>
+
     <!-- 03 / 05 EVENT -->
     <sc-if value="{{ is.event }}" hint-placeholder-val="{{ false }}">
       <section data-screen-label="{{ eventLabel }}" style="display:flex;flex-direction:column;gap:18px">
@@ -170,7 +290,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #4
             </button>
           </sc-for>
         </div>
-        <p style="margin:0;font-size:15px;color:#5A574F;line-height:1.7">どれを選んでも大丈夫です。あとから別の選択も体験できます。</p>
+        <p style="margin:0;font-size:15px;color:#5A574F;line-height:1.7">どれを選んでも大丈夫です。今は決めない、という選び方もあります。あとから別の選択も体験できます。</p>
       </section>
     </sc-if>
 
@@ -227,6 +347,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #4
         <div style="display:flex;flex-direction:column;gap:12px">
           <button onClick="{{ next }}" style="min-height:64px;border:none;border-radius:999px;background:#1E5E5A;color:#FFFFFF;font-size:20px;font-weight:700;cursor:pointer">{{ nextLabel }} ›</button>
           <button onClick="{{ retry }}" style="min-height:56px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:18px;font-weight:700;cursor:pointer">別の選択を体験する</button>
+          <sc-if value="{{ isLastScene }}" hint-placeholder-val="{{ false }}"><button onClick="{{ toEpisodes }}" style="min-height:56px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:18px;font-weight:700;cursor:pointer">ほかの話も体験する</button></sc-if>
         </div>
       </section>
     </sc-if>
@@ -469,15 +590,15 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #4
   </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;top&quot;,&quot;persona&quot;,&quot;event&quot;,&quot;insight&quot;,&quot;next&quot;,&quot;survey&quot;,&quot;end&quot;,&quot;sources&quot;],&quot;default&quot;:&quot;top&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;デモ&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;top&quot;,&quot;persona&quot;,&quot;episodes&quot;,&quot;admit&quot;,&quot;worries&quot;,&quot;support&quot;,&quot;roles&quot;,&quot;event&quot;,&quot;insight&quot;,&quot;next&quot;,&quot;survey&quot;,&quot;end&quot;,&quot;sources&quot;],&quot;default&quot;:&quot;top&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;デモ&quot;}}">
 class Component extends DCLogic {
-  state = { rOpen: null, copied: false, valuesMd: '', data: null, screen: 'top', history: [], eventIdx: 0, picks: {}, visited: { e1: [], e2: [] }, insights: [], reflect: {}, ratings: {}, free: {}, open: null, big: false, surveyDone: false, count: 0 };
+  state = { epDone: [], worries: [], roleOpen: null, rOpen: null, copied: false, valuesMd: '', data: null, screen: 'top', history: [], eventIdx: 0, picks: {}, visited: { e1: [], e2: [] }, insights: [], reflect: {}, ratings: {}, free: {}, open: null, big: false, surveyDone: false, count: 0 };
   KEY = 'moshimo-mae.responses.v1';
   componentDidMount() {
     const f = n => fetch('data/' + n + '.json').then(r => r.json());
-    Promise.all(['personas', 'scenarios', 'choices', 'resources', 'datasets', 'survey'].map(f)).then(([personas, scenarios, choices, resources, datasets, survey]) => {
+    Promise.all(['personas', 'scenarios', 'choices', 'resources', 'datasets', 'survey', 'support-functions'].map(f)).then(([personas, scenarios, choices, resources, datasets, survey, functions]) => {
       const s = this.props.startScreen;
-      this.setState({ data: { personas, scenarios, choices, resources, datasets, survey }, count: this.load().length, screen: s && s !== 'top' ? s : 'top', eventIdx: 0 });
+      this.setState({ data: { personas, scenarios, choices, resources, datasets, survey, functions }, count: this.load().length, screen: s && s !== 'top' ? s : 'top', eventIdx: 0 });
     });
   }
   acc(id) { const open = this.state.rOpen === id; return { open, expanded: open ? 'true' : 'false', icon: open ? '−' : '+', border: open ? '#1E5E5A' : '#FFFFFF', onClick: () => this.setState(s => ({ rOpen: s.rOpen === id ? null : id })) }; }
@@ -496,32 +617,32 @@ class Component extends DCLogic {
   top() { const el = document.scrollingElement || document.documentElement; el.scrollTop = 0; }
   go(screen, extra) { this.setState(s => ({ screen, history: [...s.history, { screen: s.screen, eventIdx: s.eventIdx }], open: null, ...(extra || {}) })); this.top(); }
   back = () => { this.setState(s => { const h = [...s.history]; const p = h.pop(); return p ? { screen: p.screen, eventIdx: p.eventIdx, history: h, open: null } : {}; }); this.top(); };
-  fresh() { return { valuesMd: '', history: [], eventIdx: 0, picks: {}, visited: { e1: [], e2: [] }, insights: [], reflect: {}, ratings: {}, free: {}, open: null, surveyDone: false }; }
+  fresh() { return { epDone: [], worries: [], roleOpen: null, valuesMd: '', history: [], eventIdx: 0, picks: {}, visited: { e1: [], e2: [] }, insights: [], reflect: {}, ratings: {}, free: {}, open: null, surveyDone: false }; }
   download(name, text, type) {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text], { type }));
     a.download = name; document.body.appendChild(a); a.click(); a.remove();
   }
   mapRes(r) {
-    const b = { verified: ['確認済み ' + (r.checkedAt || ''), '#2F5A2A'], general: ['一般的な情報', '#5A574F'], sample: ['サンプル・未確認', '#6B5310'] }[r.status] || ['未確認', '#6B5310'];
+    const b = { verified: ['確認済み ' + (r.checkedAt || ''), '#2F5A2A'], general: ['一般的な情報', '#5A574F'], sample: ['要確認', '#6B5310'] }[r.status] || ['未確認', '#6B5310'];
     return { ...r, hasUrl: !!r.url, badge: b[0], badgeColor: b[1], hasNote: !!r.urlNote, checked: r.checkedAt || '未確認',
       hasAddress: !!r.address, hasPhone: !!r.phone, tel: 'tel:' + String(r.phone || '').replace(/（.*）/, '').replace(/[^0-9]/g, ''), addressText: r.address || '—', phoneText: r.phone || '—',
       region: r.prefecture ? r.prefecture + (r.municipality ? ' ' + r.municipality : '') + '（' + r.municipalityCode + '）' : '全国・共通', urlText: r.url || 'なし（' + (r.urlNote || '未確認') + '）' };
   }
   renderVals() {
     const st = this.state, d = st.data;
-    const screens = ['top', 'about', 'persona', 'event', 'outcome', 'insight', 'reflect', 'next', 'recap', 'survey', 'end', 'sources'];
+    const screens = ['top', 'about', 'persona', 'episodes', 'admit', 'worries', 'support', 'roles', 'event', 'outcome', 'insight', 'reflect', 'next', 'recap', 'survey', 'end', 'sources'];
     const is = {}; screens.forEach(k => is[k] = !!d && st.screen === k);
     const base = {
       loading: !d, is, back: this.back, canBack: st.history.length > 0 && st.screen !== 'top',
       zoom: st.big ? 1.18 : 1, bigLabel: st.big ? '文字 標準' : '文字 大', bigPressed: st.big ? 'true' : 'false',
       toggleBig: () => this.setState(s => ({ big: !s.big })),
-      canQuit: ['persona', 'event', 'outcome', 'insight', 'reflect', 'next', 'recap'].includes(st.screen),
+      canQuit: ['persona', 'episodes', 'admit', 'worries', 'support', 'roles', 'event', 'outcome', 'insight', 'reflect', 'next', 'recap'].includes(st.screen),
       quit: () => this.go('end'),
       start: () => this.go('persona'), toAbout: () => this.go('about'), toSources: () => this.go('sources'),
-      ethics: ['あなたに代わって何かを決めることはしません', '選択肢に点数や正解・不正解をつけません', '医療行為をすすめることはしません', '家族がいることを前提にしません', 'いつでも中断・スキップできます', '入力した内容を外部に送信しません'],
-      implemented: ['美智子さん（架空）の物語ひとつ', '2つの場面と選択による分岐', '気づき・振り返り・次の一歩', '体験後アンケートと回答の出力'],
-      future: ['ほかの人物の物語', '生成AIによる気持ちの整理', '地域情報の自動収集', '制度の検索']
+      ethics: ['あなたに代わって何かを決めることはしません', '選択肢に点数や正解・不正解をつけません', '医療行為をすすめることはしません', '家族がいることを前提にしません', '今は決めない権利、あとから考えを変える権利を大切にします', '特定の契約、サービス、事業者をすすめません', 'いつでも中断・スキップできます', '入力した内容を外部に送信しません'],
+      implemented: ['美智子さん（架空）の物語（第1話・第3話）', '「身元保証人」の役割を9つに分けて知る体験', '選択による分岐', '気づき・振り返り・次の一歩', '体験後アンケートと回答の出力'],
+      future: ['第2話・第4話・第5話', '私の暮らしを支える人たち', 'もしも事典', 'ほかの人物の物語', '生成AIによる気持ちの整理', '地域情報の自動収集', '制度の検索']
     };
     if (!d) return base;
     const persona = d.personas[0];
@@ -529,13 +650,27 @@ class Component extends DCLogic {
     const ev = sc.events[st.eventIdx];
     const setKey = ev.choiceSetId;
     const resById = id => d.resources.find(r => r.id === id);
+    const fx = d.functions, adm = sc.admission;
+    const circ = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨'];
+    const fnMap = f => ({ ...f, links: (f.resourceIds || []).map(resById).filter(r => r && r.url).map(r => this.mapRes(r)) });
+    const episodeList = (sc.episodes || []).map(e => ({ ...e, available: e.status === 'available', planned: e.status !== 'available', hasBadge: st.epDone.includes(e.id),
+      onPick: () => e.id === 'ep1' ? this.go('admit') : this.go('event', { eventIdx: 0 }) }));
+    const worryList = fx.worries.map(w => { const on = st.worries.includes(w.id); return { text: w.label, pressed: on ? 'true' : 'false', mark: on ? '✓' : '', boxBg: on ? '#1E5E5A' : '#FFFFFF', bg: on ? '#F3F8F6' : '#FFFFFF', border: on ? '#1E5E5A' : '#DDD6C8',
+      onToggle: () => this.setState(s => ({ worries: s.worries.includes(w.id) ? s.worries.filter(x => x !== w.id) : [...s.worries, w.id] })) }; });
+    const selFns = fx.functions.filter(f => st.worries.includes(f.id)).map(fnMap);
+    const roleTiles = fx.functions.map((f, i) => { const open = st.roleOpen === f.id, picked = st.worries.includes(f.id);
+      return { id: f.id, mark: circ[i], title: f.short || f.name, picked, pressed: open ? 'true' : 'false', bg: open ? '#1E5E5A' : (picked ? '#ECE7F6' : '#FAF6EE'), fg: open ? '#FFFFFF' : '#2B2A27', border: open ? '#1E5E5A' : (picked ? '#4E3F86' : '#E7E0D2'),
+        onClick: () => this.setState(s => ({ roleOpen: s.roleOpen === f.id ? null : f.id })) }; });
+    const rf = fx.functions.find(f => f.id === st.roleOpen);
+    const epNow = ['admit', 'worries', 'support', 'roles'].includes(st.screen) ? '第1話 突然の入院' : ['event', 'outcome'].includes(st.screen) ? '第3話 退院後' : st.screen === 'episodes' ? 'お話を選ぶ' : '';
+    const ep1Path = st.epDone.includes('ep1') || st.worries.length ? { kicker: '第1話', label: '心配だったこと：' + (st.worries.length ? fx.worries.filter(w => st.worries.includes(w.id)).map(w => w.label).join('、') : '選んでいません') } : null;
     const choiceList = d.choices[setKey].map(c => ({ ...c, hasSub: !!c.sub, visited: st.visited[setKey].includes(c.id),
-      onPick: () => this.go('outcome', { picks: { ...st.picks, [setKey]: c.id }, visited: { ...st.visited, [setKey]: [...new Set([...st.visited[setKey], c.id])] } }) }));
+      onPick: () => this.go('outcome', { picks: { ...st.picks, [setKey]: c.id }, visited: { ...st.visited, [setKey]: [...new Set([...st.visited[setKey], c.id])] }, epDone: setKey === 'e2' ? [...new Set([...st.epDone, 'ep3'])] : st.epDone }) }));
     const pick = d.choices[setKey].find(c => c.id === st.picks[setKey]) || d.choices[setKey][0];
     const bridge = st.eventIdx === 1 && ev.bridges ? ev.bridges[st.picks.e1] || '' : '';
-    const order = { persona: 0, event: 1 + st.eventIdx, outcome: 1 + st.eventIdx, insight: 3, reflect: 4, next: 5, recap: 5 };
+    const order = { persona: 0, episodes: 1, admit: 1, worries: 1, support: 1, roles: 1, event: 1, outcome: 1, insight: 2, reflect: 3, next: 4, recap: 4 };
     const pIdx = order[st.screen];
-    const names = ['人物の紹介', '場面 1', '場面 2', '気づき', '自分だったら', '次の一歩'];
+    const names = ['人物の紹介', 'お話', '気づき', '自分だったら', '次の一歩'];
     const insightList = sc.insightOptions.map(t => { const on = st.insights.includes(t); return { text: t, pressed: on ? 'true' : 'false', mark: on ? '✓' : '', boxBg: on ? '#1E5E5A' : '#FFFFFF', bg: on ? '#F3F8F6' : '#FFFFFF', border: on ? '#1E5E5A' : '#DDD6C8',
       onToggle: () => this.setState(s => ({ insights: s.insights.includes(t) ? s.insights.filter(x => x !== t) : [...s.insights, t] })) }; });
     const reflectList = sc.reflectPrompts.map(q => ({ ...q, value: st.reflect[q.id] || '', onChange: e => { const v = e.target.value; this.setState(s => ({ reflect: { ...s.reflect, [q.id]: v } })); } }));
@@ -557,7 +692,7 @@ class Component extends DCLogic {
         onClick: () => s.id === 'recap' ? this.go('recap') : s.id === 'stop' ? this.go('end') : this.setState(x => ({ open: x.open === s.id ? null : s.id })) }; });
     const pathOf = (k, i) => { const c = d.choices[k].find(c => c.id === st.picks[k]); return c ? { kicker: sc.events[i].kicker, label: c.label } : null; };
     const tried = ['e1', 'e2'].flatMap(k => st.visited[k].filter(id => id !== st.picks[k]).map(id => d.choices[k].find(c => c.id === id).label));
-    const recap = { path: [pathOf('e1', 0), pathOf('e2', 1)].filter(Boolean), tried: tried.join('、'), hasTried: tried.length > 0,
+    const recap = { path: [ep1Path, pathOf('e1', 0), pathOf('e2', 1)].filter(Boolean), tried: tried.join('、'), hasTried: tried.length > 0,
       insights: st.insights.length ? st.insights.join('、') : '（選んでいません）',
       memo: st.reflect.memo || '（書いていません）' };
     const aiPrompt = (sc.valuesPrompt || []).join('\n');
@@ -574,7 +709,7 @@ class Component extends DCLogic {
         onClick: () => this.setState(s => ({ ratings: { ...s.ratings, [q.id]: s.ratings[q.id] === v ? undefined : v } })) }; }) }));
     const freeList = d.survey.freeText.map(f => ({ ...f, value: st.free[f.id] || '', onChange: e => { const v = e.target.value; this.setState(s => ({ free: { ...s.free, [f.id]: v } })); } }));
     const qIds = d.survey.questions.map(q => q.id), fIds = d.survey.freeText.map(f => f.id);
-    const toCSV = rows => { const cols = ['id', 'answeredAt', 'surveyId', 'scenarioId', 'choiceE1', 'choiceE2', 'visitedE1', 'visitedE2', 'insights', ...qIds, ...fIds];
+    const toCSV = rows => { const cols = ['id', 'answeredAt', 'surveyId', 'scenarioId', 'choiceE1', 'choiceE2', 'visitedE1', 'visitedE2', 'episodes', 'worries', 'insights', ...qIds, ...fIds];
       const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
       return '\ufeff' + [cols.join(','), ...rows.map(r => cols.map(c => esc(Array.isArray(r[c]) ? r[c].join(' / ') : r[c])).join(','))].join('\r\n'); };
     return {
@@ -584,8 +719,14 @@ class Component extends DCLogic {
       pickResources: pick.outcome.resourceIds.map(resById).filter(Boolean).map(r => this.mapRes(r)),
       showProgress: pIdx !== undefined,
       progress: names.map((n, i) => ({ bg: i <= pIdx ? '#1E5E5A' : '#E2DACB' })),
-      progressLabel: pIdx !== undefined ? (pIdx + 1) + '/6 ' + names[pIdx] : '',
-      toEvent1: () => this.go('event', { eventIdx: 0 }),
+      progressLabel: pIdx !== undefined ? (pIdx + 1) + '/' + names.length + ' ' + (pIdx === 1 && epNow ? epNow : names[pIdx]) : '',
+      toEvent1: () => this.go('episodes'),
+      episodeList, anyDone: st.epDone.length > 0, toEpisodes: () => this.go('episodes'), toInsight: () => this.go('insight'),
+      adm, toWorries: () => this.go('worries'), worryList, toSupport: () => this.go('support'),
+      selFns, noFnPicked: selFns.length === 0, fnCaution: fx.caution,
+      toRoles: () => this.go('roles', { epDone: [...new Set([...st.epDone, 'ep1'])] }),
+      roleTiles, roleDetail: rf ? fnMap(rf) : { options: [], consult: [], links: [] }, hasRoleDetail: !!rf,
+      isLastScene: st.eventIdx === 1,
       nextLabel: st.eventIdx === 0 ? '次の場面へ進む' : '体験をふりかえる',
       next: () => st.eventIdx === 0 ? this.go('event', { eventIdx: 1 }) : this.go('insight'),
       retry: () => this.go('event'),
@@ -608,7 +749,7 @@ class Component extends DCLogic {
       ratingList, freeList,
       saveSurvey: () => {
         const rec = { id: 'r' + Date.now().toString(36), answeredAt: new Date().toISOString(), surveyId: d.survey.id, scenarioId: sc.id,
-          choiceE1: st.picks.e1 || '', choiceE2: st.picks.e2 || '', visitedE1: st.visited.e1, visitedE2: st.visited.e2, insights: st.insights };
+          choiceE1: st.picks.e1 || '', choiceE2: st.picks.e2 || '', visitedE1: st.visited.e1, visitedE2: st.visited.e2, episodes: st.epDone, worries: st.worries, insights: st.insights };
         qIds.forEach(k => rec[k] = st.ratings[k] ?? ''); fIds.forEach(k => rec[k] = st.free[k] || '');
         const all = [...this.load(), rec];
         try { localStorage.setItem(this.KEY, JSON.stringify(all)); } catch (e) {}
