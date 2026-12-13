@@ -37,7 +37,7 @@
 | merits | よいところ（配列） |
 | cautions | 気をつけたいこと（配列） |
 | supports | 利用できる可能性がある制度や支援（配列） |
-| professionals | 相談できる専門職（配列） |
+| professionals | 相談できる機関と専門職（配列） |
 | resourceIds | resources.json のID（配列） |
 
 ## 4. 書き方のルール
