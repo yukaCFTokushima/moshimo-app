@@ -256,36 +256,47 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #4
             <div style="display:flex;flex-direction:column;gap:8px"><p style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:20px;line-height:1.6">{{ q.text }}</p><sc-if value="{{ q.hasAi }}" hint-placeholder-val="{{ false }}"><div style="background:#ECE7F6;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:700;color:#4E3F86">AIのメモより</span><span style="font-size:16px;line-height:1.7;white-space:pre-wrap">{{ q.aiText }}</span></div></sc-if></div>
           </sc-for>
         </div>
-        <div style="background:#ECE7F6;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px">
-          <h3 style="margin:0;font-size:19px;color:#4E3F86;line-height:1.5">あなたのAIから、価値観メモを持ってくる</h3>
-          <p style="margin:0;font-size:16px;line-height:1.8;text-wrap:pretty">ふだん相談しているAIは、あなたの考え方を少し知っているかもしれません。AIに価値観をメモ（Markdown）にまとめてもらい、ここに持ってくると、上の問いの下に表示されます。</p>
-          <div style="display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.7">
-            <div style="display:flex;gap:10px"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:#4E3F86;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px">1</span><span>お願い文をコピーして、AIに貼りつける</span></div>
-            <div style="display:flex;gap:10px"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:#4E3F86;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px">2</span><span>返ってきたメモを、下に貼りつける（.mdファイルでも可）</span></div>
-          </div>
-          <button onClick="{{ copyPrompt }}" aria-live="polite" style="min-height:52px;padding:0 18px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center">{{ copyLabel }}</button>
-          <details>
-            <summary style="font-size:16px;font-weight:700;cursor:pointer;min-height:32px">お願い文を見る</summary>
-            <div style="margin-top:10px;background:#FFFFFF;border-radius:14px;padding:14px;font-size:15px;line-height:1.75;white-space:pre-wrap">{{ aiPrompt }}</div>
-          </details>
-          <label style="display:flex;flex-direction:column;gap:8px">
-            <span style="font-size:16px;font-weight:700">AIのメモを貼りつける</span>
-            <textarea value="{{ valuesMd }}" onChange="{{ onValuesMd }}" rows="4" placeholder="# わたしの価値観メモ ..." style="width:100%;font-family:inherit;font-size:16px;line-height:1.6;padding:12px;border:2px solid #CFC6B4;border-radius:14px;background:#FFFFFF;color:#2B2A27;resize:vertical"></textarea>
-          </label>
-          <div style="display:flex;flex-wrap:wrap;gap:10px">
-            <label style="min-height:52px;padding:0 18px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative">.mdファイルを選ぶ<input type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" onChange="{{ onValuesFile }}" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
-            <sc-if value="{{ hasValues }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearValues }}" style="min-height:52px;padding:0 18px;border:2px solid #CFC6B4;border-radius:999px;background:#FFFFFF;color:#2B2A27;font-size:17px;font-weight:700;cursor:pointer">取り消す</button></sc-if>
-          </div>
-          <sc-if value="{{ hasOtherValue }}" hint-placeholder-val="{{ false }}">
-            <div style="background:#FFFFFF;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:700;color:#4E3F86">AIのメモより（そのほか）</span><span style="font-size:16px;line-height:1.7;white-space:pre-wrap">{{ otherValue }}</span></div>
+        <p style="margin:4px 0 0;font-size:16px;color:#5A574F;line-height:1.7">考えたことを残しておきたいときは（任意）</p>
+        <div style="background:#FFFFFF;border-radius:20px;border:2px solid {{ accAi.border }};overflow:hidden">
+          <button onClick="{{ accAi.onClick }}" aria-expanded="{{ accAi.expanded }}" style="min-height:64px;width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:12px 18px;border:none;background:transparent;color:#2B2A27;font-size:19px;font-weight:700;cursor:pointer">
+              <span style="flex:1;line-height:1.5">ふだん使っているAIから、価値観メモを持ってくる</span>
+              <span aria-hidden="true" style="font-size:20px;color:#1E5E5A">{{ accAi.icon }}</span>
+            </button>
+          <sc-if value="{{ accAi.open }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:0 18px 18px;display:flex;flex-direction:column;gap:14px">
+              <p style="margin:0;font-size:17px;line-height:1.8;text-wrap:pretty">AIにお願い文を貼りつけると、これまでの会話から、あなたの価値観をメモにまとめてくれます。そのメモをここに貼りつけると、上の問いの下に表示されます。</p>
+              <button onClick="{{ copyPrompt }}" aria-live="polite" style="min-height:56px;padding:0 20px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center">{{ copyLabel }}</button>
+              <details>
+                <summary style="font-size:16px;font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center">お願い文を見る</summary>
+                <div style="background:#FAF6EE;border-radius:14px;padding:14px;font-size:16px;line-height:1.75;white-space:pre-wrap">{{ aiPrompt }}</div>
+              </details>
+              <label style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-size:17px;font-weight:700">AIのメモを貼りつける</span>
+                <textarea value="{{ valuesMd }}" onChange="{{ onValuesMd }}" rows="4" placeholder="ここに貼りつけ" style="width:100%;font-family:inherit;font-size:18px;line-height:1.6;padding:12px;border:2px solid #DDD6C8;border-radius:14px;background:#FAF6EE;color:#2B2A27;resize:vertical"></textarea>
+              </label>
+              <div style="display:flex;flex-wrap:wrap;gap:10px">
+                <label style="min-height:56px;padding:0 20px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative">.mdファイルを選ぶ<input type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" onChange="{{ onValuesFile }}" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
+                <sc-if value="{{ hasValues }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearValues }}" style="min-height:56px;padding:0 20px;border:2px solid #CFC6B4;border-radius:999px;background:#FFFFFF;color:#2B2A27;font-size:18px;font-weight:700;cursor:pointer">取り消す</button></sc-if>
+              </div>
+              <sc-if value="{{ hasOtherValue }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#ECE7F6;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:700;color:#4E3F86">AIのメモより（そのほか）</span><span style="font-size:17px;line-height:1.7;white-space:pre-wrap">{{ otherValue }}</span></div>
+              </sc-if>
+              <p style="margin:0;font-size:14px;line-height:1.7;color:#5A574F">AIに入力した内容は、そのAIのサービスに送られます。ここに貼りつけたメモは、保存や送信はされません。</p>
+            </div>
           </sc-if>
-          <p style="margin:0;font-size:14px;line-height:1.7;color:#4A4741">AIに入力した内容は、そのAIのサービスに送られます。ここに持ってきたメモは、この画面の中だけで使われ、保存や送信はされません。</p>
         </div>
-        <details style="background:#FFFFFF;border-radius:20px;padding:16px 18px">
-          <summary style="font-size:17px;font-weight:700;cursor:pointer;min-height:32px">書いてみる（任意）</summary>
-          <textarea value="{{ memo }}" onChange="{{ onMemo }}" rows="4" placeholder="思い浮かんだことを自由に" style="margin-top:12px;width:100%;font-family:inherit;font-size:18px;line-height:1.6;padding:12px;border:2px solid #DDD6C8;border-radius:14px;background:#FAF6EE;color:#2B2A27;resize:vertical"></textarea>
-          <p style="margin:8px 0 0;font-size:14px;color:#5A574F;line-height:1.7">書いた内容は保存や送信はされません。</p>
-        </details>
+        <div style="background:#FFFFFF;border-radius:20px;border:2px solid {{ accWrite.border }};overflow:hidden">
+          <button onClick="{{ accWrite.onClick }}" aria-expanded="{{ accWrite.expanded }}" style="min-height:64px;width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:12px 18px;border:none;background:transparent;color:#2B2A27;font-size:19px;font-weight:700;cursor:pointer">
+              <span style="flex:1;line-height:1.5">自分で書いてみる</span>
+              <span aria-hidden="true" style="font-size:20px;color:#1E5E5A">{{ accWrite.icon }}</span>
+            </button>
+          <sc-if value="{{ accWrite.open }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:0 18px 18px;display:flex;flex-direction:column;gap:8px">
+              <textarea value="{{ memo }}" onChange="{{ onMemo }}" rows="4" placeholder="思い浮かんだことを自由に" style="width:100%;font-family:inherit;font-size:18px;line-height:1.6;padding:12px;border:2px solid #DDD6C8;border-radius:14px;background:#FAF6EE;color:#2B2A27;resize:vertical"></textarea>
+              <p style="margin:0;font-size:14px;color:#5A574F;line-height:1.7">書いた内容は保存や送信はされません。</p>
+            </div>
+          </sc-if>
+        </div>
         <button onClick="{{ toNext }}" style="min-height:64px;border:none;border-radius:999px;background:#1E5E5A;color:#FFFFFF;font-size:20px;font-weight:700;cursor:pointer">次へ ›</button>
       </section>
     </sc-if>
@@ -458,7 +469,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #4
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;top&quot;,&quot;persona&quot;,&quot;event&quot;,&quot;insight&quot;,&quot;next&quot;,&quot;survey&quot;,&quot;end&quot;,&quot;sources&quot;],&quot;default&quot;:&quot;top&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;デモ&quot;}}">
 class Component extends DCLogic {
-  state = { copied: false, valuesMd: '', data: null, screen: 'top', history: [], eventIdx: 0, picks: {}, visited: { e1: [], e2: [] }, insights: [], reflect: {}, ratings: {}, free: {}, open: null, big: false, surveyDone: false, count: 0 };
+  state = { rOpen: null, copied: false, valuesMd: '', data: null, screen: 'top', history: [], eventIdx: 0, picks: {}, visited: { e1: [], e2: [] }, insights: [], reflect: {}, ratings: {}, free: {}, open: null, big: false, surveyDone: false, count: 0 };
   KEY = 'moshimo-mae.responses.v1';
   componentDidMount() {
     const f = n => fetch('../data/' + n + '.json').then(r => r.json());
@@ -467,6 +478,7 @@ class Component extends DCLogic {
       this.setState({ data: { personas, scenarios, choices, resources, datasets, survey }, count: this.load().length, screen: s && s !== 'top' ? s : 'top', eventIdx: 0 });
     });
   }
+  acc(id) { const open = this.state.rOpen === id; return { open, expanded: open ? 'true' : 'false', icon: open ? '−' : '+', border: open ? '#1E5E5A' : '#FFFFFF', onClick: () => this.setState(s => ({ rOpen: s.rOpen === id ? null : id })) }; }
   parseValues(md) {
     const out = {}; if (!md || !md.trim()) return out;
     const t = md.replace(/```[a-z]*\n?/gi, '');
@@ -577,7 +589,8 @@ class Component extends DCLogic {
       retry: () => this.go('event'),
       insightList, toReflect: () => this.go('reflect'),
       reflectList, memo: st.reflect.memo || '', onMemo: e => { const v = e.target.value; this.setState(s => ({ reflect: { ...s.reflect, memo: v } })); }, toNext: () => this.go('next'),
-      aiPrompt, copyLabel: st.copied ? 'コピーしました ✓' : 'AIへのお願い文をコピーする',
+      aiPrompt, accAi: this.acc('ai'), accWrite: this.acc('write'),
+      copyLabel: st.copied ? 'コピーしました ✓' : 'AIへのお願い文をコピーする',
       valuesMd: st.valuesMd, hasValues: !!st.valuesMd.trim(), otherValue: vals.other || '', hasOtherValue: !!vals.other,
       onValuesMd: e => this.setState({ valuesMd: e.target.value }),
       onValuesFile: e => { const f = e.target.files && e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => this.setState({ valuesMd: String(rd.result || '') }); rd.readAsText(f, 'utf-8'); e.target.value = ''; },
