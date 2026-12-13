@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+html,body{margin:0;background:#FAF6EE;color:#2B2A27;font-family:"BIZ UDPGothic",sans-serif;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+a{color:#1E5E5A}
+a:hover{color:#164845}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #4E3F86;outline-offset:3px}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#FAF6EE;display:flex;flex-direction:column;align-items:center">
+  <header style="position:sticky;top:0;z-index:5;width:100%;background:#FAF6EE;border-bottom:1px solid #E7E0D2">
+    <div style="max-width:560px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:8px;min-height:64px">
+      <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ back }}" aria-label="前の画面に戻る" style="min-height:44px;min-width:44px;padding:0 14px 0 10px;border-radius:999px;border:2px solid #CFC6B4;background:#FFFFFF;color:#2B2A27;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px">‹ 戻る</button>
+      </sc-if>
+      <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0">
+        <div aria-hidden="true" style="position:relative;width:30px;height:24px;flex:none">
+          <div style="position:absolute;left:0;top:0;width:20px;height:16px;border:2.5px solid #2E8C8C;border-radius:50%"></div>
+          <div style="position:absolute;right:0;bottom:0;width:18px;height:14px;border:2.5px solid #9B8BD1;border-radius:50%;background:#FAF6EE"></div>
+        </div>
+        <span style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;white-space:nowrap">もしも、の前に。</span>
+      </div>
+      <button onClick="{{ toggleBig }}" aria-pressed="{{ bigPressed }}" style="min-height:44px;padding:0 12px;border-radius:999px;border:2px solid #CFC6B4;background:#FFFFFF;color:#2B2A27;font-size:15px;font-weight:700;cursor:pointer">{{ bigLabel }}</button>
+      <sc-if value="{{ canQuit }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ quit }}" style="min-height:44px;padding:0 12px;border-radius:999px;border:2px solid #CFC6B4;background:#FFFFFF;color:#2B2A27;font-size:15px;font-weight:700;cursor:pointer">やめる</button>
+      </sc-if>
+    </div>
+    <sc-if value="{{ showProgress }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:560px;margin:0 auto;padding:0 16px 10px;display:flex;align-items:center;gap:10px">
+        <div aria-hidden="true" style="flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:4px">
+          <sc-for list="{{ progress }}" as="p" hint-placeholder-count="6">
+            <div style="height:6px;border-radius:3px;background:{{ p.bg }}"></div>
+          </sc-for>
+        </div>
+        <span style="font-size:14px;color:#5A574F;white-space:nowrap">{{ progressLabel }}</span>
+      </div>
+    </sc-if>
+  </header>
+
+  <main style="width:100%;max-width:560px;padding:20px 16px 56px;zoom:{{ zoom }}">
+
+    <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+      <p style="font-size:18px;color:#5A574F;text-align:center;padding:60px 0">読み込んでいます…</p>
+    </sc-if>
+
+    <!-- 01 TOP -->
+    <sc-if value="{{ is.top }}" hint-placeholder-val="{{ true }}">
+      <section data-screen-label="01 トップ" style="display:flex;flex-direction:column;gap:24px">
+        <div style="text-align:center;padding-top:8px">
+          <h1 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:40px;line-height:1.3;letter-spacing:0.02em">もしも、の前に。</h1>
+          <div style="width:220px;height:8px;margin:2px auto 0;border-radius:4px;background:#F3D26B"></div>
+          <p style="margin:12px 0 0;font-size:17px;color:#4E3F86;font-weight:700">人生後半戦シミュレーター</p>
+        </div>
+        <div style="border-radius:24px;overflow:hidden;aspect-ratio:46/17;background:#E5EFD9">
+          <img src="../assets/landscape.png" alt="山と川のある街の風景のイラスト" style="width:100%;height:100%;object-fit:cover;display:block">
+        </div>
+        <div style="background:#FFFFFF;border-radius:24px;padding:28px 22px;text-align:center;display:flex;flex-direction:column;gap:14px">
+          <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:27px;line-height:1.5;text-wrap:pretty">誰かの人生を<br>体験してみませんか？</h2>
+          <p style="margin:0;font-size:18px;line-height:1.8">人生の後半で直面する選択を、<br>物語の中で体験します。</p>
+          <p style="margin:0;font-size:18px;line-height:1.8;font-weight:700;color:#1E5E5A">正解も不正解もありません。</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <button onClick="{{ start }}" style="min-height:64px;border:none;border-radius:999px;background:#1E5E5A;color:#FFFFFF;font-size:20px;font-weight:700;cursor:pointer" style-hover="background:#164845">体験をはじめる ›</button>
+          <button onClick="{{ toAbout }}" style="min-height:56px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:18px;font-weight:700;cursor:pointer">このアプリについて</button>
+        </div>
+        <p style="margin:0;text-align:center;font-size:15px;color:#5A574F;line-height:1.7">所要時間は5〜10分ほど。登録は不要で、<br>入力した内容が外部に送られることはありません。</p>
+        <p style="margin:0;text-align:center;font-family:'Zen Maru Gothic',sans-serif;font-size:18px;color:#4E3F86">決めることより、話しておくこと。</p>
+      </section>
+    </sc-if>
+
+    <!-- ABOUT -->
+    <sc-if value="{{ is.about }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="このアプリについて" style="display:flex;flex-direction:column;gap:18px">
+        <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:28px">このアプリについて</h2>
+        <p style="margin:0;font-size:18px;line-height:1.9;text-wrap:pretty">架空の人物の人生後半を疑似体験することで、自分自身の医療・介護・住まい・暮らしについて考えるきっかけをつくります。</p>
+        <p style="margin:0;font-size:18px;line-height:1.9;text-wrap:pretty">人生会議（ACP）や終活ノートを置き換えるものではなく、それらに進む前の段階を支えます。</p>
+        <div style="background:#FFFFFF;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px">
+          <h3 style="margin:0;font-size:19px">大切にしていること</h3>
+          <sc-for list="{{ ethics }}" as="t" hint-placeholder-count="6">
+            <div style="display:flex;gap:10px;font-size:17px;line-height:1.7"><span aria-hidden="true" style="color:#1E5E5A;font-weight:700">✓</span><span>{{ t }}</span></div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+          <div style="background:#E5EFD9;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px">
+            <h3 style="margin:0;font-size:17px;color:#3D5A22">今あるもの（実装済み）</h3>
+            <sc-for list="{{ implemented }}" as="t" hint-placeholder-count="4"><div style="font-size:16px;line-height:1.6">・{{ t }}</div></sc-for>
+          </div>
+          <div style="background:#ECE7F6;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px">
+            <h3 style="margin:0;font-size:17px;color:#4E3F86">将来の構想（未実装）</h3>
+            <sc-for list="{{ future }}" as="t" hint-placeholder-count="4"><div style="font-size:16px;line-height:1.6">・{{ t }}</div></sc-for>
+          </div>
+        </div>
+        <button onClick="{{ toSources }}" style="min-height:56px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:18px;font-weight:700;cursor:pointer">データと出典を見る</button>
+        <button onClick="{{ start }}" style="min-height:60px;border:none;border-radius:999px;background:#1E5E5A;color:#FFFFFF;font-size:19px;font-weight:700;cursor:pointer">体験をはじめる ›</button>
+      </section>
+    </sc-if>
+
+    <!-- 02 PERSONA -->
+    <sc-if value="{{ is.persona }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="02 人物の紹介" style="display:flex;flex-direction:column;gap:18px">
+        <p style="margin:0;font-size:17px;font-weight:700;color:#4E3F86">ある人の人生を体験します</p>
+        <div style="background:#FFFFFF;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;gap:16px;align-items:center">
+            <img src="../assets/michiko.png" alt="美智子さんのイメージ画像" style="width:104px;height:114px;object-fit:cover;border-radius:18px;flex:none;background:#E5EFD9">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:28px">{{ persona.name }}さん</h2>
+              <span style="font-size:15px;color:#5A574F">（{{ persona.nameNote }}）</span>
+              <span style="font-size:22px;font-weight:700">{{ persona.age }}歳</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+            <div style="background:#FAF6EE;border-radius:14px;padding:10px 6px;text-align:center"><div style="font-size:13px;color:#5A574F">住まい</div><div style="font-size:16px;font-weight:700;margin-top:2px">{{ persona.municipality }}</div></div>
+            <div style="background:#FAF6EE;border-radius:14px;padding:10px 6px;text-align:center"><div style="font-size:13px;color:#5A574F">家族</div><div style="font-size:16px;font-weight:700;margin-top:2px">{{ persona.household }}</div></div>
+            <div style="background:#FAF6EE;border-radius:14px;padding:10px 6px;text-align:center"><div style="font-size:13px;color:#5A574F">家</div><div style="font-size:16px;font-weight:700;margin-top:2px">{{ persona.housing }}</div></div>
+          </div>
+          <p style="margin:0;font-size:19px;line-height:1.8">{{ persona.situation }}</p>
+        </div>
+        <div style="background:#ECE7F6;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:15px;font-weight:700;color:#4E3F86">美智子さんの気持ち</span>
+          <p style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:21px;line-height:1.8;text-wrap:pretty">「{{ persona.feeling }}」</p>
+        </div>
+        <div style="border:1px dashed #CFC6B4;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px">
+          <span style="font-size:14px;font-weight:700;color:#5A574F">徳島県のいま</span>
+          <span style="font-size:16px;line-height:1.6">{{ regionStat.value }}</span>
+          <span style="font-size:13px;color:#5A574F;line-height:1.6">出典：{{ regionStat.source }}</span>
+        </div>
+        <button onClick="{{ toEvent1 }}" style="min-height:64px;border:none;border-radius:999px;background:#1E5E5A;color:#FFFFFF;font-size:20px;font-weight:700;cursor:pointer">この人の人生を体験する ›</button>
+      </section>
+    </sc-if>
+
+    <!-- 03 / 05 EVENT -->
+    <sc-if value="{{ is.event }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="{{ eventLabel }}" style="display:flex;flex-direction:column;gap:18px">
+        <span style="align-self:flex-start;background:#F3D26B;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700">{{ ev.kicker }}</span>
+        <sc-if value="{{ hasBridge }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0;font-size:17px;line-height:1.8;color:#5A574F">{{ bridge }}</p>
+        </sc-if>
+        <div style="background:#FFFFFF;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ ev.body }}" as="line" hint-placeholder-count="2">
+            <p style="margin:0;font-size:20px;line-height:1.8">{{ line }}</p>
+          </sc-for>
+        </div>
+        <h2 style="margin:6px 0 0;font-family:'Zen Maru Gothic',sans-serif;font-size:24px;line-height:1.6;text-wrap:pretty">{{ ev.question }}</h2>
+        <div role="list" style="display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ choiceList }}" as="c" hint-placeholder-count="4">
+            <button role="listitem" onClick="{{ c.onPick }}" style="min-height:72px;width:100%;text-align:left;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;border:2px solid #DDD6C8;background:#FFFFFF;color:#2B2A27;cursor:pointer" style-hover="border-color:#1E5E5A;background:#F3F8F6">
+              <span aria-hidden="true" style="flex:none;width:42px;height:42px;border-radius:50%;background:#1E5E5A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700">{{ c.letter }}</span>
+              <span style="flex:1;display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:19px;font-weight:700;line-height:1.5">{{ c.label }}</span>
+                <sc-if value="{{ c.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:#5A574F">{{ c.sub }}</span></sc-if>
+              </span>
+              <sc-if value="{{ c.visited }}" hint-placeholder-val="{{ false }}">
+                <span style="flex:none;font-size:13px;font-weight:700;color:#4E3F86;background:#ECE7F6;border-radius:999px;padding:4px 10px">体験済み</span>
+              </sc-if>
+            </button>
+          </sc-for>
+        </div>
+        <p style="margin:0;font-size:15px;color:#5A574F;line-height:1.7">どれを選んでも大丈夫です。あとから別の選択も体験できます。</p>
+      </section>
+    </sc-if>
+
+    <!-- 04 OUTCOME -->
+    <sc-if value="{{ is.outcome }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="04 選択による展開" style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span aria-hidden="true" style="flex:none;width:40px;height:40px;border-radius:50%;background:#1E5E5A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700">{{ pick.letter }}</span>
+          <div style="display:flex;flex-direction:column">
+            <span style="font-size:14px;color:#5A574F">{{ ev.kicker }}であなたが選んだこと</span>
+            <span style="font-size:19px;font-weight:700">{{ pick.label }}</span>
+          </div>
+        </div>
+        <div style="background:#FFFFFF;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:8px">
+          <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:22px">その後の暮らし</h2>
+          <p style="margin:0;font-size:19px;line-height:1.85;text-wrap:pretty">{{ pick.outcome.life }}</p>
+        </div>
+        <div style="background:#E5EFD9;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:8px">
+          <h3 style="margin:0;font-size:17px;color:#3D5A22">よいところ</h3>
+          <sc-for list="{{ pick.outcome.merits }}" as="t" hint-placeholder-count="2"><div style="font-size:17px;line-height:1.7">・{{ t }}</div></sc-for>
+        </div>
+        <div style="background:#FBF1D3;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:8px">
+          <h3 style="margin:0;font-size:17px;color:#6B5310">気をつけたいこと</h3>
+          <sc-for list="{{ pick.outcome.cautions }}" as="t" hint-placeholder-count="2"><div style="font-size:17px;line-height:1.7">・{{ t }}</div></sc-for>
+        </div>
+        <div style="background:#ECE7F6;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+          <h3 style="margin:0;font-size:17px;color:#4E3F86">利用できる可能性がある制度や支援</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{ pick.outcome.supports }}" as="t" hint-placeholder-count="3"><span style="background:#FFFFFF;border-radius:999px;padding:6px 12px;font-size:16px">{{ t }}</span></sc-for>
+          </div>
+        </div>
+        <div style="background:#FFFFFF;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+          <h3 style="margin:0;font-size:17px">相談できる専門職</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{ pick.outcome.professionals }}" as="t" hint-placeholder-count="3"><span style="border:2px solid #DDD6C8;border-radius:999px;padding:5px 12px;font-size:16px">{{ t }}</span></sc-for>
+          </div>
+        </div>
+        <details style="background:#FFFFFF;border-radius:20px;padding:16px 20px">
+          <summary style="font-size:17px;font-weight:700;cursor:pointer;min-height:32px">関係する相談先・情報源を見る</summary>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+            <sc-for list="{{ pickResources }}" as="r" hint-placeholder-count="2">
+              <div style="border-top:1px solid #E7E0D2;padding-top:12px;display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="font-size:17px;font-weight:700">{{ r.name }}</span><span style="font-size:12px;font-weight:700;border:1.5px solid {{ r.badgeColor }};color:{{ r.badgeColor }};border-radius:6px;padding:1px 6px">{{ r.badge }}</span></div>
+                <sc-if value="{{ r.hasAddress }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;line-height:1.6">所在地：{{ r.address }}</span></sc-if>
+                <sc-if value="{{ r.hasPhone }}" hint-placeholder-val="{{ false }}"><a href="{{ r.tel }}" style="font-size:17px;font-weight:700;min-height:44px;display:flex;align-items:center">電話：{{ r.phone }}</a></sc-if>
+                <span style="font-size:15px;line-height:1.7;color:#4A4741">{{ r.description }}</span>
+                <sc-if value="{{ r.hasUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ r.url }}" target="_blank" rel="noopener" style="font-size:16px;font-weight:700">{{ r.source }}のサイトを開く ↗</a></sc-if>
+                <sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#5A574F">{{ r.urlNote }}</span></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </details>
+        <p style="margin:0;font-size:14px;color:#5A574F;line-height:1.7">物語は架空です。制度や支援の内容は、お住まいの地域や状況によって異なります。</p>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <button onClick="{{ next }}" style="min-height:64px;border:none;border-radius:999px;background:#1E5E5A;color:#FFFFFF;font-size:20px;font-weight:700;cursor:pointer">{{ nextLabel }} ›</button>
+          <button onClick="{{ retry }}" style="min-height:56px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:18px;font-weight:700;cursor:pointer">別の選択を体験する</button>
+        </div>
+      </section>
+    </sc-if>
+
+    <!-- 06 INSIGHT -->
+    <sc-if value="{{ is.insight }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="06 気づき" style="display:flex;flex-direction:column;gap:18px">
+        <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:25px;line-height:1.6;text-wrap:pretty">美智子さんの人生を体験して、どんなことを感じましたか？</h2>
+        <p style="margin:0;font-size:16px;color:#5A574F">いくつでも選べます。選ばずに進んでも大丈夫です。</p>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ insightList }}" as="o" hint-placeholder-count="7">
+            <button onClick="{{ o.onToggle }}" aria-pressed="{{ o.pressed }}" style="min-height:60px;width:100%;text-align:left;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:18px;border:2px solid {{ o.border }};background:{{ o.bg }};color:#2B2A27;font-size:18px;cursor:pointer">
+              <span aria-hidden="true" style="flex:none;width:28px;height:28px;border-radius:8px;border:2px solid #1E5E5A;background:{{ o.boxBg }};color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700">{{ o.mark }}</span>
+              <span style="line-height:1.5">{{ o.text }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <button onClick="{{ toReflect }}" style="min-height:64px;border:none;border-radius:999px;background:#1E5E5A;color:#FFFFFF;font-size:20px;font-weight:700;cursor:pointer">次へ ›</button>
+      </section>
+    </sc-if>
+
+    <!-- 07 REFLECT -->
+    <sc-if value="{{ is.reflect }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="07 自分に置き換える" style="display:flex;flex-direction:column;gap:18px">
+        <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:30px">もし、自分だったら。</h2>
+        <p style="margin:0;font-size:17px;line-height:1.8;color:#4A4741">答える必要はありません。読んで、少し思い浮かべてみるだけで大丈夫です。</p>
+        <div style="background:#FFFFFF;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:14px">
+          <sc-for list="{{ reflectList }}" as="q" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;gap:8px"><p style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:20px;line-height:1.6">{{ q.text }}</p><sc-if value="{{ q.hasAi }}" hint-placeholder-val="{{ false }}"><div style="background:#ECE7F6;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:700;color:#4E3F86">AIのメモより</span><span style="font-size:16px;line-height:1.7;white-space:pre-wrap">{{ q.aiText }}</span></div></sc-if></div>
+          </sc-for>
+        </div>
+        <div style="background:#ECE7F6;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px">
+          <h3 style="margin:0;font-size:19px;color:#4E3F86;line-height:1.5">あなたのAIから、価値観メモを持ってくる</h3>
+          <p style="margin:0;font-size:16px;line-height:1.8;text-wrap:pretty">ふだん相談しているAIは、あなたの考え方を少し知っているかもしれません。AIに価値観をメモ（Markdown）にまとめてもらい、ここに持ってくると、上の問いの下に表示されます。</p>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.7">
+            <div style="display:flex;gap:10px"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:#4E3F86;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px">1</span><span>お願い文をコピーして、AIに貼りつける</span></div>
+            <div style="display:flex;gap:10px"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:#4E3F86;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px">2</span><span>返ってきたメモを、下に貼りつける（.mdファイルでも可）</span></div>
+          </div>
+          <button onClick="{{ copyPrompt }}" aria-live="polite" style="min-height:52px;padding:0 18px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center">{{ copyLabel }}</button>
+          <details>
+            <summary style="font-size:16px;font-weight:700;cursor:pointer;min-height:32px">お願い文を見る</summary>
+            <div style="margin-top:10px;background:#FFFFFF;border-radius:14px;padding:14px;font-size:15px;line-height:1.75;white-space:pre-wrap">{{ aiPrompt }}</div>
+          </details>
+          <label style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:16px;font-weight:700">AIのメモを貼りつける</span>
+            <textarea value="{{ valuesMd }}" onChange="{{ onValuesMd }}" rows="4" placeholder="# わたしの価値観メモ ..." style="width:100%;font-family:inherit;font-size:16px;line-height:1.6;padding:12px;border:2px solid #CFC6B4;border-radius:14px;background:#FFFFFF;color:#2B2A27;resize:vertical"></textarea>
+          </label>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <label style="min-height:52px;padding:0 18px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative">.mdファイルを選ぶ<input type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" onChange="{{ onValuesFile }}" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
+            <sc-if value="{{ hasValues }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearValues }}" style="min-height:52px;padding:0 18px;border:2px solid #CFC6B4;border-radius:999px;background:#FFFFFF;color:#2B2A27;font-size:17px;font-weight:700;cursor:pointer">取り消す</button></sc-if>
+          </div>
+          <sc-if value="{{ hasOtherValue }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#FFFFFF;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:700;color:#4E3F86">AIのメモより（そのほか）</span><span style="font-size:16px;line-height:1.7;white-space:pre-wrap">{{ otherValue }}</span></div>
+          </sc-if>
+          <p style="margin:0;font-size:14px;line-height:1.7;color:#4A4741">AIに入力した内容は、そのAIのサービスに送られます。ここに持ってきたメモは、この画面の中だけで使われ、保存や送信はされません。</p>
+        </div>
+        <details style="background:#FFFFFF;border-radius:20px;padding:16px 18px">
+          <summary style="font-size:17px;font-weight:700;cursor:pointer;min-height:32px">書いてみる（任意）</summary>
+          <textarea value="{{ memo }}" onChange="{{ onMemo }}" rows="4" placeholder="思い浮かんだことを自由に" style="margin-top:12px;width:100%;font-family:inherit;font-size:18px;line-height:1.6;padding:12px;border:2px solid #DDD6C8;border-radius:14px;background:#FAF6EE;color:#2B2A27;resize:vertical"></textarea>
+          <p style="margin:8px 0 0;font-size:14px;color:#5A574F;line-height:1.7">書いた内容は保存や送信はされません。</p>
+        </details>
+        <button onClick="{{ toNext }}" style="min-height:64px;border:none;border-radius:999px;background:#1E5E5A;color:#FFFFFF;font-size:20px;font-weight:700;cursor:pointer">次へ ›</button>
+      </section>
+    </sc-if>
+
+    <!-- 08 NEXT STEP -->
+    <sc-if value="{{ is.next }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="08 話す・調べる" style="display:flex;flex-direction:column;gap:14px">
+        <h2 style="margin:0 0 4px;font-family:'Zen Maru Gothic',sans-serif;font-size:28px">あなたの次の一歩</h2>
+        <sc-for list="{{ stepList }}" as="s" hint-placeholder-count="6">
+          <div style="background:#FFFFFF;border-radius:20px;border:2px solid {{ s.border }};overflow:hidden">
+            <button onClick="{{ s.onClick }}" aria-expanded="{{ s.expanded }}" style="min-height:64px;width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:12px 18px;border:none;background:transparent;color:#2B2A27;font-size:19px;font-weight:700;cursor:pointer">
+              <span style="flex:1;line-height:1.5">{{ s.label }}</span>
+              <span aria-hidden="true" style="font-size:20px;color:#1E5E5A">{{ s.icon }}</span>
+            </button>
+            <sc-if value="{{ s.isTalk }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:0 18px 18px;display:flex;flex-direction:column;gap:10px">
+                <span style="font-size:15px;color:#5A574F">話しはじめのことば（例）</span>
+                <sc-for list="{{ talkPrompts }}" as="t" hint-placeholder-count="3"><div style="background:#ECE7F6;border-radius:16px;padding:12px 14px;font-size:17px;line-height:1.7">「{{ t }}」</div></sc-for>
+                <span style="font-size:14px;color:#5A574F;line-height:1.7">家族に限らず、友人や近所の人、病院や地域の専門職でも構いません。</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ s.isRes }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:0 18px 18px;display:flex;flex-direction:column;gap:12px">
+                <sc-for list="{{ s.resources }}" as="r" hint-placeholder-count="2">
+                  <div style="border-top:1px solid #E7E0D2;padding-top:12px;display:flex;flex-direction:column;gap:6px">
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="font-size:17px;font-weight:700">{{ r.name }}</span><span style="font-size:12px;font-weight:700;border:1.5px solid {{ r.badgeColor }};color:{{ r.badgeColor }};border-radius:6px;padding:1px 6px">{{ r.badge }}</span></div>
+                <sc-if value="{{ r.hasAddress }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;line-height:1.6">所在地：{{ r.address }}</span></sc-if>
+                <sc-if value="{{ r.hasPhone }}" hint-placeholder-val="{{ false }}"><a href="{{ r.tel }}" style="font-size:17px;font-weight:700;min-height:44px;display:flex;align-items:center">電話：{{ r.phone }}</a></sc-if>
+                    <span style="font-size:15px;line-height:1.7;color:#4A4741">{{ r.description }}</span>
+                    <sc-if value="{{ r.hasUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ r.url }}" target="_blank" rel="noopener" style="font-size:16px;font-weight:700">{{ r.source }}のサイトを開く ↗</a></sc-if>
+                    <sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#5A574F">{{ r.urlNote }}</span></sc-if>
+                  </div>
+                </sc-for>
+                <button onClick="{{ toSources }}" style="align-self:flex-start;min-height:44px;padding:0 4px;border:none;background:transparent;color:#1E5E5A;font-size:16px;font-weight:700;text-decoration:underline;cursor:pointer">データの出典と確認状況</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{ s.isOther }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:0 18px 18px;display:flex;flex-direction:column;gap:12px">
+                <span style="font-size:16px;line-height:1.7">いま体験できるのは美智子さんの物語です。ほかの人物の物語は準備中です。はじめから、別の選択で体験することもできます。</span>
+                <button onClick="{{ restartStory }}" style="min-height:52px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:17px;font-weight:700;cursor:pointer">美智子さんの物語をもう一度</button>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <button onClick="{{ toSurvey }}" style="margin-top:8px;min-height:64px;border:none;border-radius:999px;background:#1E5E5A;color:#FFFFFF;font-size:20px;font-weight:700;cursor:pointer">体験後アンケートへ ›</button>
+      </section>
+    </sc-if>
+
+    <!-- RECAP -->
+    <sc-if value="{{ is.recap }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="今日の振り返り" style="display:flex;flex-direction:column;gap:14px">
+        <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:28px">今日の気づきを振り返る</h2>
+        <div style="background:#FFFFFF;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+          <h3 style="margin:0;font-size:17px">美智子さんの物語で選んだこと</h3>
+          <sc-for list="{{ recap.path }}" as="p" hint-placeholder-count="2"><div style="font-size:17px;line-height:1.7"><span style="color:#5A574F">{{ p.kicker }}：</span>{{ p.label }}</div></sc-for>
+          <sc-if value="{{ recap.hasTried }}" hint-placeholder-val="{{ false }}"><div style="font-size:15px;color:#5A574F">ほかに体験した選択：{{ recap.tried }}</div></sc-if>
+        </div>
+        <div style="background:#ECE7F6;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:8px">
+          <h3 style="margin:0;font-size:17px;color:#4E3F86">感じたこと</h3>
+          <div style="font-size:17px;line-height:1.7">{{ recap.insights }}</div>
+        </div>
+        <div style="background:#FFFFFF;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+          <h3 style="margin:0;font-size:17px">もし、自分だったら</h3>
+          <span style="font-size:17px;line-height:1.7;white-space:pre-wrap">{{ recap.memo }}</span>
+        </div>
+        <sc-if value="{{ hasValues }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#ECE7F6;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:8px">
+            <h3 style="margin:0;font-size:17px;color:#4E3F86">AIから持ってきた価値観メモ</h3>
+            <span style="font-size:16px;line-height:1.7;white-space:pre-wrap">{{ valuesMd }}</span>
+          </div>
+        </sc-if>
+        <button onClick="{{ saveRecapMd }}" style="min-height:56px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:18px;font-weight:700;cursor:pointer">今日の体験をメモ（.md）で保存</button>
+        <p style="margin:0;font-size:14px;color:#5A574F;line-height:1.7">保存したメモをAIに渡すと、今日の体験の続きを話すことができます。</p>
+        <p style="margin:0;font-size:14px;color:#5A574F;line-height:1.7">この内容はアプリには保存されません。残したいときは、上のボタンでメモを保存するか、画面を写真に撮ってください。</p>
+        <button onClick="{{ back }}" style="min-height:56px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:18px;font-weight:700;cursor:pointer">次の一歩に戻る</button>
+      </section>
+    </sc-if>
+
+    <!-- 09 SURVEY -->
+    <sc-if value="{{ is.survey }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="09 体験後アンケート" style="display:flex;flex-direction:column;gap:16px">
+        <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:28px">体験後アンケート</h2>
+        <p style="margin:0;font-size:16px;line-height:1.8;color:#4A4741">今後の改善のためのアンケートです。答えたい質問だけで構いません。回答はこの端末の中にだけ保存され、インターネットには送信されません。「もし、自分だったら」に書いた内容は含まれません。</p>
+        <sc-for list="{{ ratingList }}" as="q" hint-placeholder-count="5">
+          <fieldset style="margin:0;border:none;background:#FFFFFF;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">
+            <legend style="float:left;width:100%;padding:0;font-size:18px;font-weight:700;line-height:1.6">{{ q.num }}. {{ q.text }}</legend>
+            <div role="radiogroup" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">
+              <sc-for list="{{ q.opts }}" as="o" hint-placeholder-count="5">
+                <button role="radio" aria-checked="{{ o.pressed }}" aria-label="{{ o.aria }}" onClick="{{ o.onClick }}" style="min-height:52px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.fg }};font-size:19px;font-weight:700;cursor:pointer">{{ o.v }}</button>
+              </sc-for>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#5A574F"><span>1 = {{ q.low }}</span><span style="text-align:right">5 = {{ q.high }}</span></div>
+          </fieldset>
+        </sc-for>
+        <sc-for list="{{ freeList }}" as="f" hint-placeholder-count="2">
+          <label style="background:#FFFFFF;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:18px;font-weight:700">{{ f.label }}</span>
+            <textarea value="{{ f.value }}" onChange="{{ f.onChange }}" rows="3" placeholder="（任意）" style="width:100%;font-family:inherit;font-size:17px;line-height:1.6;padding:12px;border:2px solid #DDD6C8;border-radius:14px;background:#FAF6EE;color:#2B2A27;resize:vertical"></textarea>
+          </label>
+        </sc-for>
+        <button onClick="{{ saveSurvey }}" style="min-height:64px;border:none;border-radius:999px;background:#1E5E5A;color:#FFFFFF;font-size:20px;font-weight:700;cursor:pointer">回答を保存する</button>
+        <button onClick="{{ skipSurvey }}" style="min-height:56px;border:2px solid #CFC6B4;border-radius:999px;background:#FFFFFF;color:#2B2A27;font-size:18px;font-weight:700;cursor:pointer">回答せずに終える</button>
+      </section>
+    </sc-if>
+
+    <!-- END -->
+    <sc-if value="{{ is.end }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="おわり" style="display:flex;flex-direction:column;gap:20px;text-align:center;padding-top:20px">
+        <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:30px">{{ endTitle }}</h2>
+        <p style="margin:0;font-size:18px;line-height:1.9;text-wrap:pretty">体験してくださり、ありがとうございました。<br>思い出したときに、また開いてみてください。</p>
+        <div style="border-radius:24px;overflow:hidden;aspect-ratio:46/17"><img src="../assets/landscape.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+        <p style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:22px;color:#4E3F86">決めることより、話しておくこと。</p>
+        <sc-if value="{{ showSurveyLink }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ toSurvey }}" style="min-height:56px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:18px;font-weight:700;cursor:pointer">アンケートに答える（任意）</button>
+        </sc-if>
+        <button onClick="{{ reset }}" style="min-height:60px;border:none;border-radius:999px;background:#1E5E5A;color:#FFFFFF;font-size:19px;font-weight:700;cursor:pointer">はじめに戻る</button>
+        <p style="margin:0;font-size:14px;color:#5A574F;line-height:1.7">「はじめに戻る」を押すと、この体験で入力した内容は消去されます。</p>
+        <details style="text-align:left;background:#FFFFFF;border-radius:20px;padding:16px 20px">
+          <summary style="font-size:16px;font-weight:700;cursor:pointer;min-height:32px">実証担当者の方へ（回答データの出力）</summary>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+            <span style="font-size:16px">この端末に保存されている回答：{{ count }}件</span>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <button onClick="{{ exportJSON }}" style="min-height:48px;padding:0 18px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:16px;font-weight:700;cursor:pointer">JSONで出力</button>
+              <button onClick="{{ exportCSV }}" style="min-height:48px;padding:0 18px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:16px;font-weight:700;cursor:pointer">CSVで出力</button>
+              <button onClick="{{ exportPDF }}" style="min-height:48px;padding:0 18px;border:2px solid #1E5E5A;border-radius:999px;background:#FFFFFF;color:#1E5E5A;font-size:16px;font-weight:700;cursor:pointer">PDFで出力</button>
+              <button onClick="{{ clearResponses }}" style="min-height:48px;padding:0 18px;border:2px solid #A33A2E;border-radius:999px;background:#FFFFFF;color:#A33A2E;font-size:16px;font-weight:700;cursor:pointer">回答をすべて消去</button>
+            </div>
+          </div>
+        </details>
+        <button onClick="{{ toSources }}" style="align-self:center;min-height:44px;border:none;background:transparent;color:#1E5E5A;font-size:16px;font-weight:700;text-decoration:underline;cursor:pointer">データと出典</button>
+      </section>
+    </sc-if>
+
+    <!-- SOURCES -->
+    <sc-if value="{{ is.sources }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="データと出典" style="display:flex;flex-direction:column;gap:16px">
+        <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:28px">データと出典</h2>
+        <p style="margin:0;font-size:16px;line-height:1.8;color:#4A4741">このアプリで使っているデータと、今後の活用候補です。実際に使っているものと、まだ使っていないものを分けて示しています。</p>
+        <sc-for list="{{ datasetList }}" as="d" hint-placeholder-count="4">
+          <div style="background:#FFFFFF;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+              <span style="font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:{{ d.badgeBg }};color:{{ d.badgeFg }}">{{ d.statusLabel }}</span>
+              <span style="font-size:17px;font-weight:700">{{ d.name }}</span>
+            </div>
+            <sc-if value="{{ d.hasValue }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;line-height:1.6">{{ d.value }}</span></sc-if>
+            <span style="font-size:14px;color:#5A574F;line-height:1.6">使用箇所：{{ d.usedIn }}／出典：{{ d.source }}／利用条件：{{ d.terms }}／取得日：{{ d.retrievedAt }}</span>
+          </div>
+        </sc-for>
+        <h3 style="margin:10px 0 0;font-size:20px">地域資源データ（resources.json）</h3>
+        <p style="margin:0;font-size:15px;line-height:1.7;color:#4A4741">公式サイトで確認した情報には確認日を記載しています。制度や連絡先は変わることがあるため、公開前と実証前に再確認してください。</p>
+        <sc-for list="{{ allResources }}" as="r" hint-placeholder-count="3">
+          <div style="background:#FFFFFF;border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;line-height:1.6">
+            <span style="color:#5A574F">名称</span><span style="font-weight:700;font-size:15px">{{ r.name }}</span>
+            <span style="color:#5A574F">ID</span><span>{{ r.id }}</span>
+            <span style="color:#5A574F">自治体</span><span>{{ r.region }}</span>
+            <span style="color:#5A574F">分類</span><span>{{ r.category }}</span>
+            <span style="color:#5A574F">公式URL</span><span style="word-break:break-all">{{ r.urlText }}</span>
+            <span style="color:#5A574F">出典</span><span>{{ r.source }}</span>
+            <span style="color:#5A574F">利用条件</span><span>{{ r.terms }}</span>
+            <span style="color:#5A574F">所在地</span><span>{{ r.addressText }}</span>
+            <span style="color:#5A574F">電話</span><span>{{ r.phoneText }}</span>
+            <span style="color:#5A574F">確認日</span><span>{{ r.checked }}</span>
+          </div>
+        </sc-for>
+      </section>
+    </sc-if>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;top&quot;,&quot;persona&quot;,&quot;event&quot;,&quot;insight&quot;,&quot;next&quot;,&quot;survey&quot;,&quot;end&quot;,&quot;sources&quot;],&quot;default&quot;:&quot;top&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;デモ&quot;}}">
+class Component extends DCLogic {
+  state = { copied: false, valuesMd: '', data: null, screen: 'top', history: [], eventIdx: 0, picks: {}, visited: { e1: [], e2: [] }, insights: [], reflect: {}, ratings: {}, free: {}, open: null, big: false, surveyDone: false, count: 0 };
+  KEY = 'moshimo-mae.responses.v1';
+  componentDidMount() {
+    const f = n => fetch('../data/' + n + '.json').then(r => r.json());
+    Promise.all(['personas', 'scenarios', 'choices', 'resources', 'datasets', 'survey'].map(f)).then(([personas, scenarios, choices, resources, datasets, survey]) => {
+      const s = this.props.startScreen;
+      this.setState({ data: { personas, scenarios, choices, resources, datasets, survey }, count: this.load().length, screen: s && s !== 'top' ? s : 'top', eventIdx: 0 });
+    });
+  }
+  parseValues(md) {
+    const out = {}; if (!md || !md.trim()) return out;
+    const t = md.replace(/```[a-z]*\n?/gi, '');
+    const parts = t.split(/^#{2,3}\s+/m).slice(1);
+    const keys = [['where', /暮らし|住/], ['value', /大切/], ['who', /相談/], ['know', /知って|知りたい/]];
+    const add = (k, v) => { out[k] = out[k] ? out[k] + '\n' + v : v; };
+    parts.forEach(p => { const nl = p.indexOf('\n'); const head = (nl < 0 ? p : p.slice(0, nl)).trim(); const body = (nl < 0 ? '' : p.slice(nl + 1)).trim(); if (!body) return;
+      const hit = keys.find(([, re]) => re.test(head)); if (hit) add(hit[0], body); else add('other', /そのほか|その他/.test(head) ? body : head + '：' + body); });
+    if (!parts.length) out.other = t.trim();
+    return out;
+  }
+  load() { try { return JSON.parse(localStorage.getItem(this.KEY) || '[]'); } catch (e) { return []; } }
+  top() { const el = document.scrollingElement || document.documentElement; el.scrollTop = 0; }
+  go(screen, extra) { this.setState(s => ({ screen, history: [...s.history, { screen: s.screen, eventIdx: s.eventIdx }], open: null, ...(extra || {}) })); this.top(); }
+  back = () => { this.setState(s => { const h = [...s.history]; const p = h.pop(); return p ? { screen: p.screen, eventIdx: p.eventIdx, history: h, open: null } : {}; }); this.top(); };
+  fresh() { return { valuesMd: '', history: [], eventIdx: 0, picks: {}, visited: { e1: [], e2: [] }, insights: [], reflect: {}, ratings: {}, free: {}, open: null, surveyDone: false }; }
+  download(name, text, type) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+  mapRes(r) {
+    const b = { verified: ['確認済み ' + (r.checkedAt || ''), '#2F5A2A'], general: ['一般的な情報', '#5A574F'], sample: ['サンプル・未確認', '#6B5310'] }[r.status] || ['未確認', '#6B5310'];
+    return { ...r, hasUrl: !!r.url, badge: b[0], badgeColor: b[1], hasNote: !!r.urlNote, checked: r.checkedAt || '未確認',
+      hasAddress: !!r.address, hasPhone: !!r.phone, tel: 'tel:' + String(r.phone || '').replace(/（.*）/, '').replace(/[^0-9]/g, ''), addressText: r.address || '—', phoneText: r.phone || '—',
+      region: r.prefecture ? r.prefecture + (r.municipality ? ' ' + r.municipality : '') + '（' + r.municipalityCode + '）' : '全国・共通', urlText: r.url || 'なし（' + (r.urlNote || '未確認') + '）' };
+  }
+  renderVals() {
+    const st = this.state, d = st.data;
+    const screens = ['top', 'about', 'persona', 'event', 'outcome', 'insight', 'reflect', 'next', 'recap', 'survey', 'end', 'sources'];
+    const is = {}; screens.forEach(k => is[k] = !!d && st.screen === k);
+    const base = {
+      loading: !d, is, back: this.back, canBack: st.history.length > 0 && st.screen !== 'top',
+      zoom: st.big ? 1.18 : 1, bigLabel: st.big ? '文字 標準' : '文字 大', bigPressed: st.big ? 'true' : 'false',
+      toggleBig: () => this.setState(s => ({ big: !s.big })),
+      canQuit: ['persona', 'event', 'outcome', 'insight', 'reflect', 'next', 'recap'].includes(st.screen),
+      quit: () => this.go('end'),
+      start: () => this.go('persona'), toAbout: () => this.go('about'), toSources: () => this.go('sources'),
+      ethics: ['あなたに代わって何かを決めることはしません', '選択肢に点数や正解・不正解をつけません', '医療行為をすすめることはしません', '家族がいることを前提にしません', 'いつでも中断・スキップできます', '入力した内容を外部に送信しません'],
+      implemented: ['美智子さん（架空）の物語ひとつ', '2つの場面と選択による分岐', '気づき・振り返り・次の一歩', '体験後アンケートと回答の出力'],
+      future: ['ほかの人物の物語', '生成AIによる気持ちの整理', '地域情報の自動収集', '制度の検索']
+    };
+    if (!d) return base;
+    const persona = d.personas[0];
+    const sc = d.scenarios.find(x => x.id === persona.scenarioId);
+    const ev = sc.events[st.eventIdx];
+    const setKey = ev.choiceSetId;
+    const resById = id => d.resources.find(r => r.id === id);
+    const choiceList = d.choices[setKey].map(c => ({ ...c, hasSub: !!c.sub, visited: st.visited[setKey].includes(c.id),
+      onPick: () => this.go('outcome', { picks: { ...st.picks, [setKey]: c.id }, visited: { ...st.visited, [setKey]: [...new Set([...st.visited[setKey], c.id])] } }) }));
+    const pick = d.choices[setKey].find(c => c.id === st.picks[setKey]) || d.choices[setKey][0];
+    const bridge = st.eventIdx === 1 && ev.bridges ? ev.bridges[st.picks.e1] || '' : '';
+    const order = { persona: 0, event: 1 + st.eventIdx, outcome: 1 + st.eventIdx, insight: 3, reflect: 4, next: 5, recap: 5 };
+    const pIdx = order[st.screen];
+    const names = ['人物の紹介', '場面 1', '場面 2', '気づき', '自分だったら', '次の一歩'];
+    const insightList = sc.insightOptions.map(t => { const on = st.insights.includes(t); return { text: t, pressed: on ? 'true' : 'false', mark: on ? '✓' : '', boxBg: on ? '#1E5E5A' : '#FFFFFF', bg: on ? '#F3F8F6' : '#FFFFFF', border: on ? '#1E5E5A' : '#DDD6C8',
+      onToggle: () => this.setState(s => ({ insights: s.insights.includes(t) ? s.insights.filter(x => x !== t) : [...s.insights, t] })) }; });
+    const reflectList = sc.reflectPrompts.map(q => ({ ...q, value: st.reflect[q.id] || '', onChange: e => { const v = e.target.value; this.setState(s => ({ reflect: { ...s.reflect, [q.id]: v } })); } }));
+    const vals = this.parseValues(st.valuesMd);
+    reflectList.forEach(q => { q.aiText = vals[q.id] || ''; q.hasAi = !!vals[q.id]; });
+    const local = d.resources.filter(r => r.category === '相談窓口').map(r => this.mapRes(r));
+    const sys = d.resources.filter(r => r.category !== '相談窓口').map(r => this.mapRes(r));
+    const steps = [
+      { id: 'talk', label: '家族や友人と話してみる', kind: 'talk' },
+      { id: 'local', label: '地域の相談窓口を調べる', kind: 'res', resources: local },
+      { id: 'sys', label: '医療や介護の制度を調べる', kind: 'res', resources: sys },
+      { id: 'recap', label: '今日の気づきを振り返る', kind: 'go' },
+      { id: 'other', label: '別の人生を体験する', kind: 'other' },
+      { id: 'stop', label: '今日はここまでにする', kind: 'go' }
+    ];
+    const stepList = steps.map(s => { const open = st.open === s.id; const nav = s.kind === 'go';
+      return { ...s, resources: s.resources || [], expanded: nav ? 'false' : (open ? 'true' : 'false'), icon: nav ? '›' : (open ? '−' : '+'), border: open ? '#1E5E5A' : '#FFFFFF',
+        isTalk: open && s.kind === 'talk', isRes: open && s.kind === 'res', isOther: open && s.kind === 'other',
+        onClick: () => s.id === 'recap' ? this.go('recap') : s.id === 'stop' ? this.go('end') : this.setState(x => ({ open: x.open === s.id ? null : s.id })) }; });
+    const pathOf = (k, i) => { const c = d.choices[k].find(c => c.id === st.picks[k]); return c ? { kicker: sc.events[i].kicker, label: c.label } : null; };
+    const tried = ['e1', 'e2'].flatMap(k => st.visited[k].filter(id => id !== st.picks[k]).map(id => d.choices[k].find(c => c.id === id).label));
+    const recap = { path: [pathOf('e1', 0), pathOf('e2', 1)].filter(Boolean), tried: tried.join('、'), hasTried: tried.length > 0,
+      insights: st.insights.length ? st.insights.join('、') : '（選んでいません）',
+      memo: st.reflect.memo || '（書いていません）' };
+    const aiPrompt = (sc.valuesPrompt || []).join('\n');
+    const recapMd = () => {
+      const day = new Date().toISOString().slice(0, 10);
+      const vm = (st.valuesMd || '').replace(/```[a-z]*\n?/gi, '').replace(/^#\s+.*\n?/m, '').replace(/^##\s/gm, '### ').trim();
+      return ['# もしも、の前に。体験メモ（' + day + '）', '', '## 物語で選んだこと', ...recap.path.map(p => '- ' + p.kicker + '：' + p.label), ...(tried.length ? ['- ほかに体験した選択：' + tried.join('、')] : []), '',
+        '## 体験して感じたこと', ...(st.insights.length ? st.insights.map(t => '- ' + t) : ['- （選んでいません）']), '',
+        '## もし、自分だったら（自分で書いたメモ）', st.reflect.memo || '（書いていません）', '',
+        ...(vm ? ['## わたしの価値観メモ（AIより）', vm, ''] : [])].join('\n');
+    };
+    const ratingList = d.survey.questions.map((q, i) => ({ ...q, num: i + 1, opts: [1, 2, 3, 4, 5].map(v => { const on = st.ratings[q.id] === v;
+      return { v, pressed: on ? 'true' : 'false', aria: v + '：' + (v === 1 ? q.low : v === 5 ? q.high : ''), bg: on ? '#1E5E5A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#2B2A27', border: on ? '#1E5E5A' : '#DDD6C8',
+        onClick: () => this.setState(s => ({ ratings: { ...s.ratings, [q.id]: s.ratings[q.id] === v ? undefined : v } })) }; }) }));
+    const freeList = d.survey.freeText.map(f => ({ ...f, value: st.free[f.id] || '', onChange: e => { const v = e.target.value; this.setState(s => ({ free: { ...s.free, [f.id]: v } })); } }));
+    const qIds = d.survey.questions.map(q => q.id), fIds = d.survey.freeText.map(f => f.id);
+    const toCSV = rows => { const cols = ['id', 'answeredAt', 'surveyId', 'scenarioId', 'choiceE1', 'choiceE2', 'visitedE1', 'visitedE2', 'insights', ...qIds, ...fIds];
+      const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      return '\ufeff' + [cols.join(','), ...rows.map(r => cols.map(c => esc(Array.isArray(r[c]) ? r[c].join(' / ') : r[c])).join(','))].join('\r\n'); };
+    return {
+      ...base, persona, ev, choiceList, pick, bridge, hasBridge: !!bridge,
+      regionStat: d.datasets.find(x => x.id === persona.regionStatId),
+      eventLabel: st.eventIdx === 0 ? '03 最初の選択' : '05 次の出来事',
+      pickResources: pick.outcome.resourceIds.map(resById).filter(Boolean).map(r => this.mapRes(r)),
+      showProgress: pIdx !== undefined,
+      progress: names.map((n, i) => ({ bg: i <= pIdx ? '#1E5E5A' : '#E2DACB' })),
+      progressLabel: pIdx !== undefined ? (pIdx + 1) + '/6 ' + names[pIdx] : '',
+      toEvent1: () => this.go('event', { eventIdx: 0 }),
+      nextLabel: st.eventIdx === 0 ? '次の場面へ進む' : '体験をふりかえる',
+      next: () => st.eventIdx === 0 ? this.go('event', { eventIdx: 1 }) : this.go('insight'),
+      retry: () => this.go('event'),
+      insightList, toReflect: () => this.go('reflect'),
+      reflectList, memo: st.reflect.memo || '', onMemo: e => { const v = e.target.value; this.setState(s => ({ reflect: { ...s.reflect, memo: v } })); }, toNext: () => this.go('next'),
+      aiPrompt, copyLabel: st.copied ? 'コピーしました ✓' : 'AIへのお願い文をコピーする',
+      valuesMd: st.valuesMd, hasValues: !!st.valuesMd.trim(), otherValue: vals.other || '', hasOtherValue: !!vals.other,
+      onValuesMd: e => this.setState({ valuesMd: e.target.value }),
+      onValuesFile: e => { const f = e.target.files && e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => this.setState({ valuesMd: String(rd.result || '') }); rd.readAsText(f, 'utf-8'); e.target.value = ''; },
+      clearValues: () => this.setState({ valuesMd: '' }),
+      saveRecapMd: () => this.download('moshimo-taiken-memo.md', recapMd(), 'text/markdown'),
+      copyPrompt: () => {
+        const done = () => { this.setState({ copied: true }); clearTimeout(this._ct); this._ct = setTimeout(() => this.setState({ copied: false }), 2500); };
+        const fallback = () => { const t = document.createElement('textarea'); t.value = aiPrompt; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) {} t.remove(); };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(aiPrompt).then(done, fallback); else fallback();
+      },
+      stepList, talkPrompts: sc.talkPrompts, restartStory: () => this.go('persona', { picks: {}, eventIdx: 0 }),
+      recap, toSurvey: () => this.go('survey'),
+      ratingList, freeList,
+      saveSurvey: () => {
+        const rec = { id: 'r' + Date.now().toString(36), answeredAt: new Date().toISOString(), surveyId: d.survey.id, scenarioId: sc.id,
+          choiceE1: st.picks.e1 || '', choiceE2: st.picks.e2 || '', visitedE1: st.visited.e1, visitedE2: st.visited.e2, insights: st.insights };
+        qIds.forEach(k => rec[k] = st.ratings[k] ?? ''); fIds.forEach(k => rec[k] = st.free[k] || '');
+        const all = [...this.load(), rec];
+        try { localStorage.setItem(this.KEY, JSON.stringify(all)); } catch (e) {}
+        this.go('end', { surveyDone: true, count: all.length });
+      },
+      skipSurvey: () => this.go('end', { surveyDone: true }),
+      endTitle: st.surveyDone ? 'ありがとうございました。' : '今日はここまで。',
+      showSurveyLink: !st.surveyDone,
+      reset: () => { this.setState({ ...this.fresh(), screen: 'top' }); this.top(); },
+      count: st.count,
+      exportJSON: () => this.download('moshimo-responses.json', JSON.stringify(this.load(), null, 2), 'application/json'),
+      exportPDF: () => {
+        const rows = this.load();
+        const esc = v => String(v == null || v === '' ? '—' : v).replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
+        const label = (k, id) => { const c = (d.choices[k] || []).find(x => x.id === id); return c ? c.letter + '：' + c.label : '—'; };
+        const qs = d.survey.questions, fs = d.survey.freeText;
+        const avg = qs.map(q => { const v = rows.map(r => r[q.id]).filter(x => typeof x === 'number'); return { q, n: v.length, a: v.length ? (v.reduce((s, x) => s + x, 0) / v.length).toFixed(2) : '—' }; });
+        const body = rows.map((r, i) => `<section><h3>回答 ${i + 1}（${esc(new Date(r.answeredAt).toLocaleString('ja-JP'))}）</h3><table>
+          <tr><th>場面1の選択</th><td>${esc(label('e1', r.choiceE1))}</td></tr><tr><th>場面2の選択</th><td>${esc(label('e2', r.choiceE2))}</td></tr>
+          <tr><th>感じたこと</th><td>${esc((r.insights || []).join('、'))}</td></tr>
+          ${qs.map((q, j) => `<tr><th>Q${j + 1}. ${esc(q.text)}</th><td>${esc(r[q.id])}</td></tr>`).join('')}
+          ${fs.map(f => `<tr><th>${esc(f.label)}</th><td>${esc(r[f.id])}</td></tr>`).join('')}</table></section>`).join('');
+        const html = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>体験後アンケート回答</title><style>
+          @page{size:A4;margin:16mm}body{font-family:"BIZ UDPGothic","Hiragino Sans",sans-serif;font-size:11pt;color:#2B2A27;line-height:1.6}
+          h1{font-size:18pt;margin:0 0 4px}h2{font-size:13pt;margin:18px 0 6px}h3{font-size:12pt;margin:0 0 6px}
+          table{width:100%;border-collapse:collapse;margin-bottom:6px}th,td{border:1px solid #CFC6B4;padding:5px 8px;text-align:left;vertical-align:top}th{width:55%;background:#F4EFE4;font-weight:normal}
+          section{break-inside:avoid;margin-top:14px}.meta{color:#5A574F;font-size:10pt}</style></head><body>
+          <h1>もしも、の前に。体験後アンケート回答</h1><div class="meta">出力日時：${esc(new Date().toLocaleString('ja-JP'))}／回答数：${rows.length}件／調査ID：${esc(d.survey.id)}<br>5段階評価（1＝${esc(qs[0].low)}、5＝${esc(qs[0].high)}。Q5のみ 1＝${esc(qs[4].low)}、5＝${esc(qs[4].high)}）</div>
+          <h2>集計（平均値）</h2><table>${avg.map((x, j) => `<tr><th>Q${j + 1}. ${esc(x.q.text)}</th><td>${x.a}（回答 ${x.n}件）</td></tr>`).join('')}</table>
+          <h2>回答一覧</h2>${body || '<p>保存されている回答はありません。</p>'}</body></html>`;
+        const f = document.createElement('iframe');
+        f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+        document.body.appendChild(f);
+        f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+        setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 1000); }, 300);
+      },
+      exportCSV: () => this.download('moshimo-responses.csv', toCSV(this.load()), 'text/csv'),
+      clearResponses: () => { if (window.confirm('この端末に保存されている回答をすべて消去します。よろしいですか？')) { localStorage.removeItem(this.KEY); this.setState({ count: 0 }); } },
+      datasetList: d.datasets.map(x => ({ ...x, hasValue: !!x.value, statusLabel: x.status === 'implemented' ? '使用中' : '未実装・候補', badgeBg: x.status === 'implemented' ? '#E5EFD9' : '#ECE7F6', badgeFg: x.status === 'implemented' ? '#3D5A22' : '#4E3F86' })),
+      allResources: d.resources.map(r => this.mapRes(r))
+    };
+  }
+}
+</script>
+</body>
+</html>

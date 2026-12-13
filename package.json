@@ -1,0 +1,11 @@
+{
+  "name": "moshimo-mae",
+  "private": true,
+  "version": "0.1.0",
+  "description": "もしも、の前に。人生後半戦シミュレーター",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/validate-data.mjs",
+    "serve": "npx --yes http-server . -p 8080 -c-1"
+  }
+}

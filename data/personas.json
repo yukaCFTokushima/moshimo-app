@@ -1,0 +1,19 @@
+[
+  {
+    "id": "michiko",
+    "name": "田中美智子",
+    "nameNote": "架空の人物",
+    "age": 68,
+    "prefecture": "徳島県",
+    "municipality": "徳島市",
+    "municipalityCode": "36201",
+    "household": "一人暮らし",
+    "housing": "持ち家",
+    "situation": "入院中で、退院後の生活を考えることになった。",
+    "feeling": "できれば住み慣れた家に帰りたい。でも、一人で暮らしていけるのだろうか。",
+    "image": "assets/michiko.png",
+    "imageNote": "イメージ画像",
+    "scenarioId": "michiko-discharge",
+    "regionStatId": "ds-aging-rate-tokushima"
+  }
+]

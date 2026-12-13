@@ -1,0 +1,85 @@
+[
+  {
+    "id": "ds-aging-rate-tokushima",
+    "name": "徳島県の総人口・高齢化率",
+    "status": "implemented",
+    "value": "総人口 約68.5万人／高齢化率 35.7%（2024年10月1日現在）",
+    "usedIn": "人物の紹介画面",
+    "source": "内閣府「令和7年版高齢社会白書」（総務省「人口推計」2024年10月1日現在）",
+    "terms": "要確認",
+    "retrievedAt": "企画書から転記。原典での確認が必要"
+  },
+  {
+    "id": "ds-resources",
+    "name": "徳島市の相談窓口・検索サイト",
+    "status": "implemented",
+    "value": "7件。うち6件は公式サイトで確認済み（2026年12月13日）。1件は一般的な情報",
+    "usedIn": "選択後の画面、次の一歩の画面",
+    "source": "徳島市、徳島市社会福祉協議会、厚生労働省の各公式サイト",
+    "terms": "各出典元の利用規約に従う",
+    "retrievedAt": "2026-12-13"
+  },
+  {
+    "id": "ds-estat",
+    "name": "e-Stat 人口統計",
+    "status": "planned",
+    "usedIn": "未実装",
+    "source": "政府統計の総合窓口（e-Stat）",
+    "terms": "—",
+    "retrievedAt": "—"
+  },
+  {
+    "id": "ds-census",
+    "name": "国勢調査",
+    "status": "planned",
+    "usedIn": "未実装",
+    "source": "総務省統計局",
+    "terms": "—",
+    "retrievedAt": "—"
+  },
+  {
+    "id": "ds-housing",
+    "name": "住宅・土地統計調査",
+    "status": "planned",
+    "usedIn": "未実装",
+    "source": "総務省統計局",
+    "terms": "—",
+    "retrievedAt": "—"
+  },
+  {
+    "id": "ds-iryou",
+    "name": "医療情報ネット",
+    "status": "planned",
+    "usedIn": "未実装（現在は外部リンクのみ）",
+    "source": "厚生労働省",
+    "terms": "—",
+    "retrievedAt": "—"
+  },
+  {
+    "id": "ds-kaigo",
+    "name": "介護サービス情報公表システム",
+    "status": "planned",
+    "usedIn": "未実装（現在は外部リンクのみ）",
+    "source": "厚生労働省",
+    "terms": "—",
+    "retrievedAt": "—"
+  },
+  {
+    "id": "ds-municipal",
+    "name": "自治体の公開データ",
+    "status": "planned",
+    "usedIn": "未実装",
+    "source": "徳島市ほか",
+    "terms": "—",
+    "retrievedAt": "—"
+  },
+  {
+    "id": "ds-houkatsu",
+    "name": "地域包括支援センター等の公開情報",
+    "status": "planned",
+    "usedIn": "未実装",
+    "source": "徳島市ほか",
+    "terms": "—",
+    "retrievedAt": "—"
+  }
+]
